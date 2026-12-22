@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iguana Corp — Inteligencia artificial para negocios del Ecuador</title>
+<meta name="description" content="Estudio ecuatoriano de inteligencia artificial. Asistentes de WhatsApp desde $15 al mes, agentes a medida, consultoría de procesos y páginas web para negocios que quieren crecer sin más horas de trabajo.">
+<link rel="canonical" href="https://iguana.ec/">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#0C7A3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Iguana Corp">
+<meta property="og:locale" content="es_EC">
+<meta property="og:url" content="https://iguana.ec/">
+<meta property="og:title" content="Iguana Corp — Inteligencia artificial para negocios del Ecuador">
+<meta property="og:description" content="Asistentes de WhatsApp, agentes a medida, consultoría y webs. La iguana se adaptó. ¿Qué esperas tú?">
+<meta property="og:image" content="https://iguana.ec/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><a href="index.html" aria-label="Iguana Corp, inicio"><img src="images/logo-iguana.webp" alt="Iguana Corp" class="logo-img"></a></div>
+    <div class="nav-center">
+      <a href="#soluciones">Soluciones</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="precios.html">Planes</a>
+      <a href="es-para-ti.html">¿Es para ti?</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis" target="_blank" rel="noopener" class="btn btn-primary" style="padding:11px 20px; font-size:13.5px;">Agenda gratis</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="nav-mobile" id="navMobile">
+  <a href="#soluciones">Soluciones</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="precios.html">Planes</a>
+  <a href="es-para-ti.html">¿Es para ti?</a>
+  <a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis" target="_blank" rel="noopener" class="btn btn-primary">Agenda gratis</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" style="min-height:100vh;">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid" data-parallax="0.25"></div>
+    <div class="blob b1" data-parallax="0.55"></div>
+    <div class="blob b2" data-parallax="0.35"></div>
+    <div class="blob b3" data-parallax="0.7"></div>
+  </div>
+
+  <img src="images/iguana-hero.webp" alt="Iguana marina sobre roca volcánica" class="hero-iguana" data-parallax="0.18">
+  <img src="images/hero-rocas.webp" alt="" class="hero-rocas" data-parallax="0.28">
+
+  <div class="wrap" data-parallax="-0.08">
+    <h1 class="hero-h1">
+      <span class="line line-1">
+        <span class="word">Tu</span>
+        <span class="word">negocio</span>
+        <span class="word">no</span>
+        <span class="word">necesita</span>
+      </span>
+      <span class="line line-2">
+        <span class="word cycle" data-cycle='["más manos.","más horas.","más planillas.","otro robot."]'>más manos.</span>
+      </span>
+      <span class="line line-3">
+        <span class="word">Necesita</span>
+        <span class="word soft">evolucionar.</span>
+      </span>
+    </h1>
+
+    <p class="lead">Nos encargamos de lo repetitivo con inteligencia artificial, para que tú vuelvas a lo que haces mejor.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis" target="_blank" rel="noopener" class="btn btn-primary">Quiero mi diagnóstico gratis</a>
+      <a href="#soluciones" class="btn-text">Ver lo que hacemos</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Desliza</span>
+    <span class="hero-scroll-line"></span>
+  </div>
+</section>
+
+<!-- ============ DOLORES ============ -->
+<section class="pain">
+  <div class="wrap">
+    <div class="pain-head reveal">
+      <h2>No es falta de <span class="accent">talento</span>.</h2>
+      <p class="lead" style="color:var(--ink-soft); margin-top:14px;">Es un solo par de manos para todo. ¿Te suena?</p>
+    </div>
+
+    <div class="timeline" id="painTimeline">
+      <div class="timeline-track"></div>
+      <img src="images/iguana%20nado/1.webp" alt="" class="timeline-swimmer" id="timelineSwimmer">
+
+      <div class="pain-card reveal">
+        <div class="card-tab">WhatsApp y atención</div>
+        <h4>Hoy</h4>
+        <p>Te escriben a las 9 pm. Lo ves al otro día y ya compró en otro lado.</p>
+        <div class="sol"><h4>Con Iguana Corp</h4><p>Responde al instante.</p></div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="card-tab">Agenda y citas</div>
+        <h4>Hoy</h4>
+        <p>Anotas la cita en un cuaderno y el cliente no llega.</p>
+        <div class="sol"><h4>Con Iguana Corp</h4><p>Le recuerda la cita un día antes.</p></div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="card-tab">Seguimiento y cobros</div>
+        <h4>Hoy</h4>
+        <p>Te deben una cuota y cada cuaderno dice algo distinto.</p>
+        <div class="sol"><h4>Con Iguana Corp</h4><p>Ves quién te debe y cuánto, en un solo lugar.</p></div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="card-tab">Falta de tiempo</div>
+        <h4>Hoy</h4>
+        <p>Quieres ordenarte, pero no te queda tiempo.</p>
+        <div class="sol"><h4>Con Iguana Corp</h4><p>Lo configuramos todo. Tú apruebas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATOS — cifra grande (21 %) + datos del sector ============ -->
+<section class="about-arc no-photos" id="sobre">
+  <div class="arc-stage" aria-hidden="true">
+    <div class="arc-ticks-clip"><div class="arc-ticks"></div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="arc-content reveal">
+      <div class="arc-big" aria-label="21 %"><span id="arcCount">21</span><small>%</small></div>
+      <h2>Solo 2 de cada 10 negocios del Ecuador usa <em>IA</em>.</h2>
+      <p>Los demás siguen respondiendo a mano. Tu competencia todavía no llega: sé de los primeros.</p>
+      <a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis" target="_blank" rel="noopener" class="arc-cta">Quiero adelantarme<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></span></a>
+    </div>
+
+    <div class="arc-stats arc-stats-3 reveal">
+      <div class="arc-stat"><div class="n">54<small>%</small></div><div class="l">de las pymes de las Américas ya usa IA</div></div>
+      <div class="arc-stat"><div class="n">92,2<small>%</small></div><div class="l">de las empresas del Ecuador son microempresas, como la tuya</div></div>
+      <div class="arc-stat"><div class="n">83,7<small>%</small></div><div class="l">de los ecuatorianos ya está en internet</div></div>
+    </div>
+    <p class="arc-source">Fuentes: <a href="https://ojs.brazilianjournals.com.br/ojs/index.php/BJB/article/view/88881" target="_blank" rel="noopener">GEM Ecuador vía Brazilian Journal of Business, 2026</a> (negocios establecidos que usan o planean usar IA) · <a href="https://news.microsoft.com/source/latam/noticias-de-microsoft/encuesta-pymes-2025-54-de-las-pymes-en-las-americas-usa-ia/" target="_blank" rel="noopener">Microsoft, Encuesta PyMEs 2025</a> · <a href="https://www.ecuadorencifras.gob.ec/directoriodeempresas/" target="_blank" rel="noopener">INEC, Registro Estadístico de Empresas 2024</a> · <a href="https://datareportal.com/reports/digital-2025-ecuador" target="_blank" rel="noopener">DataReportal, Digital 2025 Ecuador</a></p>
+  </div>
+</section>
+
+<!-- ============ SOLUCIONES — portafolio ============ -->
+<section class="solutions" id="soluciones">
+  <div class="wrap">
+    <div class="solutions-head reveal">
+      <h2>Lo que hacemos.</h2>
+      <p>Empezamos por tu WhatsApp y seguimos con lo que necesites.</p>
+    </div>
+    <div class="sol-grid reveal">
+      <article class="sol-card main">
+        <span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="sol-kicker">Producto principal</span>
+        <h3>Asistente de WhatsApp</h3>
+        <p>Un WhatsApp solo para tu negocio que contesta, agenda y recuerda citas por ti.</p>
+        <ul>
+          <li>Responde precios y horarios</li>
+          <li>Agenda en tus horarios libres</li>
+          <li>Recuerda cada cita</li>
+          <li>Te pasa lo que necesita de ti</li>
+        </ul>
+        <div class="sol-foot">
+          <span class="sol-price">Desde <b>$15</b>/mes · IVA incluido</span>
+          <a href="precios.html" class="btn btn-primary">Ver planes</a>
+        </div>
+      </article>
+      <article class="sol-card">
+        <span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8M9 14h.01M15 14h.01"/></svg></span>
+        <span class="sol-kicker">A medida</span>
+        <h3>Agentes de IA</h3>
+        <p>Filtran clientes, atienden en Instagram y Facebook y se conectan con lo que ya usas.</p>
+        <div class="sol-foot"><a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20un%20agente%20a%20medida" target="_blank" rel="noopener" class="sol-link">Cuéntanos tu caso →</a></div>
+      </article>
+      <article class="sol-card">
+        <span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
+        <span class="sol-kicker">A medida</span>
+        <h3>Consultoría</h3>
+        <p>Vemos en qué se te va el día y te decimos qué automatizar primero.</p>
+        <div class="sol-foot"><a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20ordenar%20los%20procesos%20de%20mi%20negocio" target="_blank" rel="noopener" class="sol-link">Agenda una conversación →</a></div>
+      </article>
+      <article class="sol-card">
+        <span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></span>
+        <span class="sol-kicker">A medida</span>
+        <h3>Páginas web</h3>
+        <p>Webs rápidas que convierten visitas en mensajes. Como esta.</p>
+        <div class="sol-foot"><a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="sol-link">Pide tu cotización →</a></div>
+      </article>
+      <article class="sol-card">
+        <span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></span>
+        <span class="sol-kicker">Para empezar</span>
+        <h3>Diagnóstico gratis</h3>
+        <p>Cuatro preguntas y te decimos qué te sirve. Sin compromiso.</p>
+        <div class="sol-foot"><a href="es-para-ti.html" class="sol-link">Hacer el diagnóstico →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO — así se ve en WhatsApp ============ -->
+<section class="working">
+  <div class="wrap demo-grid">
+    <div class="demo-copy reveal">
+      <h2>Así se ve.</h2>
+      <p class="lead">Son las 9 pm y alguien pregunta por un turno. Esta vez, tu negocio contesta.</p>
+      <ul class="demo-points">
+        <li>
+          <span class="demo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          <div><h4>Responde como tú</h4><p>Con el tono que tú apruebas.</p></div>
+        </li>
+        <li>
+          <span class="demo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span>
+          <div><h4>Agenda sin cruces</h4><p>Solo en tus horarios libres.</p></div>
+        </li>
+        <li>
+          <span class="demo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+          <div><h4>Recuerda por ti</h4><p>Para que el cliente sí llegue.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="demo-phone reveal">
+      <div class="phone" role="img" aria-label="Ejemplo de conversación de WhatsApp entre un cliente y el asistente de una barbería">
+        <div class="phone-top">
+          <span class="phone-avatar" aria-hidden="true">BL</span>
+          <div>
+            <div class="phone-name">Barbería La Esquina</div>
+            <div class="phone-status">en línea</div>
+          </div>
+        </div>
+        <div class="chat reveal">
+          <span class="msg-day">Hoy</span>
+          <div class="msg msg-in">Hola, ¿cuánto cuesta el corte? ¿Tienen turno mañana?<time>21:14</time></div>
+          <div class="msg msg-out">¡Hola! El corte cuesta $8 y con barba $12. Mañana tengo libre a las 10:00, 15:30 y 17:00. ¿Cuál te guardo?<time>21:14</time></div>
+          <div class="msg msg-in">15:30 porfa<time>21:15</time></div>
+          <div class="msg msg-out">Listo, quedaste agendado mañana a las 15:30. Te escribo una hora antes para recordarte.<time>21:15</time></div>
+        </div>
+      </div>
+      <p class="demo-note">Conversación de ejemplo</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="dark-break" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee-track" id="marqueeTrack1">
+      <span>Evoluciona</span><span class="dot">·</span>
+      <span>Adapta</span><span class="dot">·</span>
+      <span>Domina</span><span class="dot">·</span>
+      <span>Sobrevive</span><span class="dot">·</span>
+      <span>Evoluciona</span><span class="dot">·</span>
+      <span>Adapta</span><span class="dot">·</span>
+      <span>Domina</span><span class="dot">·</span>
+      <span>Sobrevive</span><span class="dot">·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="dark-statement" id="darkStatement">
+  <div class="wrap">
+    <h2 class="statement-text">
+      <span class="statement-word">Todas</span>
+      <span class="statement-word">las</span>
+      <span class="statement-word">iguanas</span>
+      <span class="statement-word">saben</span>
+      <span class="statement-word">nadar.</span>
+      <span class="statement-word">Solo</span>
+      <span class="statement-word statement-accent">una</span>
+      <span class="statement-word statement-accent">se</span>
+      <span class="statement-word statement-accent">metió</span>
+      <span class="statement-word statement-accent">al</span>
+      <span class="statement-word statement-accent">mar</span>
+      <span class="statement-word statement-accent">a</span>
+      <span class="statement-word statement-accent">buscar</span>
+      <span class="statement-word statement-accent">comida.</span>
+    </h2>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final-cta">
+  <div class="wrap">
+    <div class="final-cta-inner reveal">
+      <h2>La iguana se adaptó. ¿Y tú?</h2>
+      <p>Diagnóstico gratis de 15 minutos. Sin compromiso.</p>
+      <a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis" target="_blank" rel="noopener" class="btn btn-primary">Quiero mi diagnóstico gratis</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="Iguana Corp, inicio"><img src="images/logo-iguana.webp" alt="Iguana Corp" class="logo-img"></a>
+        <p>Soluciones con inteligencia artificial para negocios del Ecuador. La iguana se adaptó. ¿Qué esperas tú?</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h5>Iguana Corp</h5><a href="index.html#soluciones">Soluciones</a><a href="nosotros.html">Nosotros</a><a href="precios.html">Planes del asistente</a><a href="es-para-ti.html">¿Es para ti?</a></div>
+        <div class="footer-col"><h5>Contacto</h5><a href="https://wa.me/593959420676" target="_blank" rel="noopener">WhatsApp +593 95 942 0676</a><a href="https://wa.me/593959420676?text=Hola%20Iguana%20Corp%2C%20quiero%20mi%20diagn%C3%B3stico%20gratis" target="_blank" rel="noopener">Agenda tu diagnóstico</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Iguana Corp · Ecuador</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/iguana.ec" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.facebook.com/people/Iguana-Ec/61594253138914/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.linkedin.com/company/iguanaec/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/home.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

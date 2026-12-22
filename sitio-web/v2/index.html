@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iguana · Agencia de IA en Ecuador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agencia de IA en Ecuador. Automatizamos las tareas repetitivas de tu negocio, ordenamos tus procesos y te ayudamos a adaptarte con soluciones a tu medida.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2C63B4">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/iguana.css">
+</head>
+<body class="ig-root pg-index">
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <div class="nav__left">
+      <a class="nav__logo" href="index.html" aria-label="Iguana, inicio"><img src="img/logo-blanco.webp" alt="Iguana" width="107" height="40"></a>
+      <nav class="nav__links" aria-label="Principal">
+        <a class="nav__link" href="index.html" aria-current="page">Inicio</a>
+        <a class="nav__link" href="servicios.html">Servicios</a>
+        <a class="nav__link" href="nosotros.html">Nosotros</a>
+        <a class="nav__link" href="contacto.html">Contáctanos</a>
+      </nav>
+    </div>
+    <div class="nav__right">
+      <a class="btn btn--line" href="#diagnostico" data-topic="Hola Iguana, quiero mi diagnóstico gratis" data-diag>Diagnóstico gratis</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <nav class="sheet__inner" aria-label="Menú">
+    <a class="sheet__link" href="index.html"><span>01</span>Inicio</a>
+    <a class="sheet__link" href="servicios.html"><span>02</span>Servicios</a>
+    <a class="sheet__link" href="nosotros.html"><span>03</span>Nosotros</a>
+    <a class="sheet__link" href="contacto.html"><span>04</span>Contáctanos</a>
+    <div class="sheet__cta"><a class="btn btn--lime btn--lg" href="#diagnostico" data-topic="Hola Iguana, quiero mi diagnóstico gratis" data-diag>Diagnóstico gratis</a><p>15 minutos, sin costo.</p></div>
+  </nav>
+</div>
+
+<main id="top">
+
+  <section class="hero hero--sky" aria-labelledby="h1">
+    <div class="sky" data-sky>
+      <h1 class="sky__title" id="h1" data-sky-title>TU NEGOCIO NECESITA <em><span class="swap" data-swap><span>evolucionar</span><span aria-hidden="true">adaptarse</span><span aria-hidden="true">crecer</span><span aria-hidden="true">automatizar</span></span></em></h1>
+      <div class="sky__stage" data-sky-stage>
+        <img class="sky__cloud" data-cloud src="img/hero/cloud0.webp" alt="" style="left:20.933%;top:14.24%;width:25.179%"><img class="sky__cloud" data-cloud src="img/hero/cloud1.webp" alt="" style="left:66.447%;top:22.954%;width:14.653%"><img class="sky__cloud" data-cloud src="img/hero/cloud2.webp" alt="" style="left:13.816%;top:29.756%;width:7.117%"><img class="sky__cloud" data-cloud src="img/hero/cloud3.webp" alt="" style="left:78.23%;top:38.682%;width:6.998%"><img class="sky__cloud" data-cloud src="img/hero/cloud4.webp" alt="" style="left:42.943%;top:14.24%;width:4.246%">
+        <img class="sky__iguana" data-sky-iguana src="img/hero/iguana-roca.webp" alt="Una iguana marina sobre una roca volcánica" style="left:17.225%;top:9.777%;width:64.055%" fetchpriority="high">
+        <svg class="sky__sparks" viewBox="0 0 80 80" aria-hidden="true" style="left:66%;top:6%;width:6%"><path d="M12 40c8-10 14-20 16-32M32 52c12-6 24-14 34-28M42 68c10-1 20-3 30-10"/></svg>
+        <img class="sky__ondas" data-ondas src="img/hero/ondas.webp" alt="" style="left:8.014%;top:47.928%;width:85.825%">
+      </div>
+      <div class="sky__card sky__card--a" data-skycard><span class="sky__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-whatsapp"/></svg></span><p><b>Responde en segundos</b>Tus clientes escriben a cualquier hora y el asistente contesta.</p></div>
+      <div class="sky__card sky__card--b" data-skycard><span class="sky__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-calendar"/></svg></span><p><b>3 citas confirmadas</b>Hoy, sin que levantes el teléfono.</p></div>
+      <div class="sky__card sky__card--c" data-skycard><svg class="sky__bird" viewBox="0 0 64 56" aria-hidden="true"><path d="M14 30c0-11 8-18 18-18 8 0 13 5 14 11l11 3-11 4c-2 9-9 14-18 14-9 0-14-6-14-14Z" fill="#fff"/><path d="M14 30 3 25l6 10-6 6 14-1M22 29c5 7 13 7 18 1M28 44l-2 10m10-11 2 11"/><circle cx="37" cy="21" r="1.8" fill="#1E1F1D" stroke="none"/></svg><p class="sky__k">Tiempo ahorrado <span class="sky__on">Activo</span></p><p class="sky__n">23 <small>h al mes</small></p><p class="sky__s">Tareas repetitivas que ya no haces tú.</p></div>
+      <div class="sky__cta">
+        <a class="btn btn--lime btn--lg" href="#diagnostico" data-topic="Hola Iguana, quiero mi diagnóstico gratis" data-magnetic data-diag>Agenda tu diagnóstico gratis</a>
+        <p class="sky__lead">Somos una agencia de IA en Ecuador. Automatizamos lo repetitivo y ordenamos tu negocio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos wrap--wide" id="herramientas" aria-labelledby="logos-t">
+    <p class="logos__title" id="logos-t">Trabajamos con las herramientas que ya usas</p>
+    <div class="marquee"><ul class="marquee__track" data-marquee><li><img src="img/logos/whatsapp.svg" alt="" width="22" height="22"><span>WhatsApp</span></li><li><img src="img/logos/instagram.svg" alt="" width="22" height="22"><span>Instagram</span></li><li><img src="img/logos/facebook.svg" alt="" width="22" height="22"><span>Facebook</span></li><li><img src="img/logos/meta.svg" alt="" width="22" height="22"><span>Meta</span></li><li><img src="img/logos/n8n.svg" alt="" width="22" height="22"><span>n8n</span></li><li><img src="img/logos/make.svg" alt="" width="22" height="22"><span>Make</span></li><li><img src="img/logos/openai.svg" alt="" width="22" height="22"><span>OpenAI</span></li><li><img src="img/logos/claude.svg" alt="" width="22" height="22"><span>Claude</span></li><li><img src="img/logos/googlegemini.svg" alt="" width="22" height="22"><span>Gemini</span></li><li><img src="img/logos/googlesheets.svg" alt="" width="22" height="22"><span>Google Sheets</span></li><li><img src="img/logos/googlecalendar.svg" alt="" width="22" height="22"><span>Google Calendar</span></li><li><img src="img/logos/notion.svg" alt="" width="22" height="22"><span>Notion</span></li></ul></div>
+  </section>
+
+  <section class="panel panel--lime" id="asistente" aria-labelledby="asist-t"><div class="decor decor--0" aria-hidden="true"><img src="img/hero/cloud1.webp" alt="" style="right:4%;top:6%;width:190px" class="" loading="lazy" data-depth="23"><img src="img/hero/cloud3.webp" alt="" style="left:44%;top:2%;width:62px" class="" loading="lazy" data-depth="13"><img src="img/hero/cloud2.webp" alt="" style="left:1%;bottom:4%;width:100px" class="is-flip" loading="lazy" data-depth="16"></div>
+    <span class="panel__glow" aria-hidden="true"></span>
+    <h2 class="ttl" id="asist-t" data-reveal><span class="ttl__main">Tu negocio abrió y se quedó quieto</span><span class="ttl__sub">Iguana toma lo que ya tienes y lo pone a trabajar solo.</span></h2>
+    <div class="demo">
+      <div>
+        <ul class="benefits"><li class="benefit" data-benefit><svg class="ig-icon " aria-hidden="true"><use href="#i-clock"/></svg><b>Responde al instante</b><p>A cualquier hora, con tu tono y por WhatsApp e Instagram.</p></li><li class="benefit" data-benefit><svg class="ig-icon " aria-hidden="true"><use href="#i-calendar"/></svg><b>Agenda sin cruces</b><p>Reserva en tus horarios libres y manda el recordatorio antes de la cita.</p></li><li class="benefit" data-benefit><svg class="ig-icon " aria-hidden="true"><use href="#i-bell"/></svg><b>Te avisa lo importante</b><p>Si un cliente necesita a una persona, te pasa la conversación.</p></li></ul>
+        <div class="demo__cta"><a class="btn btn--solid" href="servicios.html#agentes-ia" data-magnetic>Ver Agentes IA</a></div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone" data-phone role="img" aria-label="Conversación de ejemplo: un cliente pide una cita por WhatsApp y el asistente la agenda">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="phone__status"><span>9:41</span><span class="phone__sys"><i></i><i></i><i></i><b></b></span></div>
+            <div class="phone__head"><span class="phone__avatar"><svg class="ig-icon " aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>Tu negocio</b><small>Asistente de Iguana · en línea</small></span></div>
+            <div class="chat">
+              <div class="msg msg--in" data-msg>Hola, ¿tienen cita para el sábado?<time>10:42</time></div>
+              <div class="msg msg--bot" data-msg data-bot><span class="typing"><i></i><i></i><i></i></span><span class="msg__text">¡Hola! Sí. El sábado tengo libre a las 10:00 y a las 11:30. ¿Cuál prefieres?<time>10:42</time></span></div>
+              <div class="msg msg--in" data-msg>A las 10:00, por favor.<time>10:43</time></div>
+              <div class="msg msg--bot" data-msg data-bot><span class="typing"><i></i><i></i><i></i></span><span class="msg__text">Listo, quedaste agendado el sábado a las 10:00. Te escribo el viernes para recordártelo.<time>10:43</time></span></div>
+            </div>
+            <div class="booked" data-booked><svg class="ig-icon " aria-hidden="true"><use href="#i-calendar"/></svg><span><b>Cita agendada</b><span>Sábado 10:00 · Corte y barba</span></span><span class="booked__ok"><svg class="ig-icon " aria-hidden="true"><use href="#i-check"/></svg></span></div>
+          </div>
+        </div>
+        <p class="mono">Conversación de ejemplo</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel--mint" id="servicios" aria-labelledby="serv-t"><div class="decor decor--0" aria-hidden="true"><img src="img/hero/cloud2.webp" alt="" style="right:12%;top:5%;width:120px" class="" loading="lazy" data-depth="18"><img src="img/hero/cloud1.webp" alt="" style="right:-40px;top:24%;width:210px" class="is-flip" loading="lazy" data-depth="25"><img src="img/hero/cloud4.webp" alt="" style="left:3%;bottom:3%;width:56px" class="" loading="lazy" data-depth="12"></div>
+    <span class="panel__glow panel__glow--left" aria-hidden="true"></span>
+    <div class="panel__head">
+      <span class="tag">Servicios</span>
+      <h2 class="ttl" id="serv-t" data-reveal><span class="ttl__main">Tres formas de ayudarte</span><span class="ttl__sub">Una sola agencia para consultorios, salones, tiendas, restaurantes, talleres y empresas con varias sedes.</span></h2>
+    </div>
+    <div class="rail" data-rail><ul class="rail__track" tabindex="0" aria-label="Servicios"><li class="svc"><img src="img/fotos/agentes.webp" alt="Dueño de una tienda atiende a una clienta mientras revisa su celular" loading="lazy" draggable="false"><div class="svc__body"><span class="tag">Agentes IA</span><h3>Un asistente que atiende por ti, a cualquier hora</h3><p>Responde en WhatsApp e Instagram con tu tono, agenda citas, recuerda pagos pendientes y te avisa cuando un cliente necesita a una persona.</p><a class="link" href="servicios.html#agentes-ia">Ver el detalle</a></div></li><li class="svc"><img src="img/fotos/automatizacion.webp" alt="Laptop con un panel de reportes abierto" loading="lazy" draggable="false"><div class="svc__body"><span class="tag">Automatización</span><h3>Lo repetitivo, fuera de tu día</h3><p>Conectamos tus herramientas con n8n y Make para que las cotizaciones, los pedidos, los reportes y los seguimientos se hagan solos.</p><a class="link" href="servicios.html#automatizacion">Ver el detalle</a></div></li><li class="svc"><img src="img/fotos/consultoria.webp" alt="Dos personas celebran un acuerdo en una reunión de trabajo" loading="lazy" draggable="false"><div class="svc__body"><span class="tag">Consultoría</span><h3>Por dónde empezar con IA, sin gastar de más</h3><p>Revisamos cómo trabaja tu negocio, medimos dónde se te va el tiempo y te entregamos una hoja de ruta con prioridades, costos y plazos.</p><a class="link" href="servicios.html#consultoria">Ver el detalle</a></div></li><li class="svc"><img src="img/fotos/servicios.webp" alt="Tres personas conversan y trabajan en una mesa con laptops" loading="lazy" draggable="false"><div class="svc__body"><span class="tag">A medida</span><h3>Si tu negocio es distinto, la solución también</h3><p>Varias sedes, sistemas propios o flujos que nadie más tiene. Diseñamos e integramos lo que necesitas, incluidas páginas web que llevan al cliente directo a tu WhatsApp.</p><a class="link" href="servicios.html#a-medida">Ver el detalle</a></div></li></ul><div class="rail__bar" aria-hidden="true"><span></span></div></div>
+    <p class="tabs__foot" style="margin-top:28px">¿Necesitas algo distinto? <a class="link" href="servicios.html#a-medida">Lo construimos a medida</a></p>
+  </section>
+
+  <section class="panel panel--mist" id="soluciones" aria-labelledby="sol-t"><div class="decor decor--0" aria-hidden="true"><img src="img/hero/cloud3.webp" alt="" style="left:5%;top:4%;width:74px" class="" loading="lazy" data-depth="14"><img src="img/hero/cloud1.webp" alt="" style="right:6%;top:10%;width:130px" class="is-flip" loading="lazy" data-depth="18"></div>
+    <span class="panel__glow panel__glow--left" aria-hidden="true"></span>
+    <div class="panel__head">
+      <span class="tag">Casos de uso</span>
+      <h2 class="ttl" id="sol-t" data-reveal><span class="ttl__main">Soluciones listas</span><span class="ttl__sub">Flujos que ya sabemos armar. Los adaptamos a tu negocio en días.</span></h2>
+    </div>
+    <div class="books">
+      <div class="marquee"><ul class="marquee__track marquee__track--cards" data-marquee><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-calendar"/></svg><h3>Confirmar citas por WhatsApp</h3><p>El asistente confirma, cambia o cancela citas y las anota en tu calendario.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-chat"/></svg><h3>Responder preguntas frecuentes</h3><p>Precios, horarios y ubicación al instante y con tu forma de hablar.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-wallet"/></svg><h3>Recordar pagos pendientes</h3><p>Mensajes amables antes y después de la fecha de cobro.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-receipt"/></svg><h3>Cotizar en minutos</h3><p>Tu cliente pide y el sistema arma la cotización con tus precios.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-trend"/></svg><h3>Reporte semanal de ventas</h3><p>Cada lunes recibes cuánto vendiste y qué productos se movieron.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-bell"/></svg><h3>Seguimiento a clientes callados</h3><p>Si alguien no respondió, le escribimos otra vez.</p></li></ul></div>
+      <div class="marquee"><ul class="marquee__track marquee__track--cards" data-marquee data-reverse><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-refresh"/></svg><h3>Pedidos que descuentan inventario</h3><p>Cada venta baja el stock y te avisa cuando toca reponer.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-star"/></svg><h3>Reseñas después de la visita</h3><p>Pedimos la reseña cuando el cliente se va contento.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-building"/></svg><h3>Una agenda para varias sedes</h3><p>Todos tus locales en un solo calendario, sin cruces.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-users"/></svg><h3>Historial de cada cliente</h3><p>Cada conversación queda guardada con nombre, compras y preferencias.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-home"/></svg><h3>Bienvenida a clientes nuevos</h3><p>Un primer mensaje con lo que necesitan saber de tu negocio.</p></li><li class="book glass"><svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-sliders"/></svg><h3>Diagnóstico de procesos</h3><p>Medimos dónde se te va el tiempo y elegimos por dónde empezar.</p></li></ul></div>
+    </div>
+  </section>
+
+  <section class="panel panel--lime" id="proceso" aria-labelledby="proc-t"><div class="decor decor--0" aria-hidden="true"><img src="img/hero/cloud1.webp" alt="" style="right:5%;top:8%;width:170px" class="" loading="lazy" data-depth="22"><img src="img/hero/cloud2.webp" alt="" style="left:3%;top:20%;width:88px" class="" loading="lazy" data-depth="15"><img src="img/hero/cloud3.webp" alt="" style="right:14%;bottom:9%;width:60px" class="is-flip" loading="lazy" data-depth="13"><img src="img/hero/cloud1.webp" alt="" style="left:-50px;bottom:4%;width:180px" class="is-flip" loading="lazy" data-depth="23"></div>
+    <span class="panel__glow" aria-hidden="true"></span>
+    <div class="panel__head">
+      <span class="tag">Cómo empezamos</span>
+      <h2 class="ttl" id="proc-t" data-reveal><span class="ttl__main">Tráenos tu día a día</span><span class="ttl__sub">Lo convertimos en un sistema que funciona en unos 11 días.</span></h2>
+    </div>
+    <div class="deck" data-deck><ol class="deck__list"><li class="card" data-card><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-chat"/></svg></span><b>Cuéntanos tu caso</b><p>15 minutos por videollamada o WhatsApp. Vemos qué tareas se repiten y cuánto tiempo te quitan.</p><p class="card__time">Gratis · 15 min</p></li><li class="card" data-card><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-check"/></svg></span><b>Aprueba la propuesta</b><p>Te mostramos qué automatizar primero, el precio y el plazo. Nada cambia hasta que digas que sí.</p><p class="card__time">1 a 2 días</p></li><li class="card" data-card><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-cog"/></svg></span><b>Lo armamos contigo</b><p>Configuramos el asistente y las automatizaciones y las probamos con casos reales de tu negocio.</p><p class="card__time">Unos 11 días</p></li><li class="card" data-card><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-refresh"/></svg></span><b>Ajustamos sobre la marcha</b><p>Revisas las primeras respuestas y nos dices qué cambiar. Lo ajustamos.</p><p class="card__time">Primeras semanas</p></li><li class="card" data-card><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-trend"/></svg></span><b>Sigues creciendo</b><p>Cada mes vemos qué funcionó y elegimos lo siguiente que conviene automatizar.</p><p class="card__time">Mes a mes</p></li></ol><div class="deck__end" data-deck-end>
+      <img class="deck__iguana" src="img/hero/iguana-roca.webp" alt="Iguana marina sobre una roca" loading="lazy">
+      <button type="button" class="mini" data-mini="0" aria-label="Ver: Cuéntanos tu caso"><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-chat"/></svg></span><b>Cuéntanos tu caso</b></button><button type="button" class="mini" data-mini="1" aria-label="Ver: Aprueba la propuesta"><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-check"/></svg></span><b>Aprueba la propuesta</b></button><button type="button" class="mini" data-mini="2" aria-label="Ver: Lo armamos contigo"><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-cog"/></svg></span><b>Lo armamos contigo</b></button><button type="button" class="mini" data-mini="3" aria-label="Ver: Ajustamos sobre la marcha"><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-refresh"/></svg></span><b>Ajustamos sobre la marcha</b></button><button type="button" class="mini" data-mini="4" aria-label="Ver: Sigues creciendo"><span class="card__ico"><svg class="ig-icon " aria-hidden="true"><use href="#i-trend"/></svg></span><b>Sigues creciendo</b></button>
+      <div class="deck__focus" data-focus hidden><div class="deck__focus-card" data-focus-card></div><button type="button" class="deck__back" data-back>Volver</button></div>
+    </div></div>
+  </section>
+
+  <section class="wrap" id="calculadora" aria-labelledby="calc-t"><div class="decor decor--0" aria-hidden="true"><img src="img/hero/cloud2.webp" alt="" style="left:0;top:2%;width:110px" class="" loading="lazy" data-depth="17"><img src="img/hero/cloud4.webp" alt="" style="right:9%;top:12%;width:52px" class="" loading="lazy" data-depth="12"></div>
+    <div class="panel__head calc2__head"><h2 class="ttl" id="calc-t"><span class="ttl__main">¿Cuánto tiempo recuperas?</span><span class="ttl__sub">Toca lo que más se parece a tu día y mira el resultado.</span></h2></div>
+    <form class="calc2" id="calc" novalidate>
+      <img class="calc2__cloud" src="img/hero/cloud1.webp" alt="" loading="lazy">
+      <div class="calc2__ask">
+        <fieldset><legend><b>1</b> Tareas repetitivas al día</legend><div class="chips"><label class="chip"><input type="radio" name="tareas" value="1"><span>1</span></label><label class="chip"><input type="radio" name="tareas" value="2"><span>2</span></label><label class="chip"><input type="radio" name="tareas" value="3" checked><span>3</span></label><label class="chip"><input type="radio" name="tareas" value="4"><span>4</span></label><label class="chip"><input type="radio" name="tareas" value="5"><span>5 o más</span></label></div></fieldset>
+        <fieldset><legend><b>2</b> Tiempo que toma cada una</legend><div class="chips"><label class="chip"><input type="radio" name="tiempo" value="0"><span>5 min</span></label><label class="chip"><input type="radio" name="tiempo" value="1"><span>15 min</span></label><label class="chip"><input type="radio" name="tiempo" value="2" checked><span>30 min</span></label><label class="chip"><input type="radio" name="tiempo" value="3"><span>1 h</span></label><label class="chip"><input type="radio" name="tiempo" value="4"><span>1 h 30</span></label><label class="chip"><input type="radio" name="tiempo" value="5"><span>2 h o más</span></label></div></fieldset>
+        <label class="switch"><input id="c-sedes" type="checkbox"><span>Tengo varias sedes o necesito conectar mi sistema</span></label>
+      </div>
+      <div class="calc2__out" aria-live="polite" data-calc-result>
+        <p class="calc2__k">Recuperas al mes</p>
+        <p class="calc2__n"><span id="r-horas">23</span> <small>horas</small></p>
+        <div class="calc2__cal" id="r-cal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="calc2__days">Son unos <b id="r-dias">3</b> días de trabajo</p>
+        <p class="calc2__plan">Plan recomendado <b id="r-plan">Estándar</b></p>
+        <a class="btn btn--lime btn--lg" id="r-wa" href="#diagnostico" data-topic="" data-diag>Hacer mi diagnóstico</a>
+        <a class="link calc__more" href="servicios.html#planes">Ver precios y planes</a>
+        <p class="calc__formula">Estimación: tareas × tiempo × 22 días × 70 % que se puede automatizar.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="wrap" id="faq" aria-labelledby="faq-t"><div class="decor decor--1" aria-hidden="true"><img src="img/hero/cloud1.webp" alt="" style="right:-30px;top:-10px;width:150px" class="is-flip" loading="lazy" data-depth="20"><img src="img/hero/cloud3.webp" alt="" style="left:-6px;bottom:6%;width:66px" class="" loading="lazy" data-depth="13"></div>
+    <div class="faq-card glass">
+      <div class="faq-card__head"><span class="tag">Preguntas frecuentes</span><h2 class="ttl" id="faq-t" data-reveal><span class="ttl__main">Tus dudas</span><span class="ttl__sub">Respondidas sin rodeos.</span></h2></div>
+      <div class="faq-list" data-faq><details class="qa" data-reveal><summary>¿Necesito saber de tecnología?<svg class="ig-icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="qa__body"><p>No. Nosotros configuramos todo y te enseñamos lo justo para usarlo. Si sabes usar WhatsApp, estás listo.</p></div></details><details class="qa" data-reveal><summary>¿Cuánto tarda en estar funcionando?<svg class="ig-icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="qa__body"><p>Unos 11 días desde que apruebas la propuesta. Si hay integraciones o varias sedes puede tomar un poco más, y te lo decimos antes de empezar.</p></div></details><details class="qa" data-reveal><summary>¿Hay contrato de permanencia?<svg class="ig-icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="qa__body"><p>No. Pagas mes a mes y puedes cancelar cuando quieras.</p></div></details><details class="qa" data-reveal><summary>¿Funciona con mi número de WhatsApp?<svg class="ig-icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="qa__body"><p>Lo conectamos a WhatsApp Business. En el diagnóstico vemos si conviene usar tu número actual o uno nuevo para el asistente.</p></div></details><details class="qa" data-reveal><summary>¿Qué pasa con los datos de mis clientes?<svg class="ig-icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="qa__body"><p>Son tuyos. Solo los usamos para que el sistema funcione y nunca los compartimos con terceros.</p></div></details><div class="faq-aside" aria-hidden="true"><img class="" src="img/grabados/iguana-rocas.webp" alt="" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section class="panel panel--lime" id="cta-final" aria-labelledby="cta-t"><div class="decor decor--0" aria-hidden="true"><img src="img/hero/cloud2.webp" alt="" style="left:18%;top:8%;width:70px" class="" loading="lazy" data-depth="13"><img src="img/hero/cloud1.webp" alt="" style="right:3%;bottom:6%;width:150px" class="is-flip" loading="lazy" data-depth="20"></div>
+    <span class="panel__glow" aria-hidden="true"></span>
+    <img class="closing__isla closing__isla--a" src="img/grabados/isla-santacruz.webp" alt="" loading="lazy" data-drift>
+    <img class="closing__isla closing__isla--b" src="img/grabados/isla-isabela.webp" alt="" loading="lazy" data-drift>
+    <div class="closing">
+      <h2 class="display display--title" id="cta-t" data-reveal>Deja de hacerlo <span class="pill" aria-hidden="true"><img src="img/fotos/automatizacion.webp" alt="" loading="lazy"></span> todo a mano.</h2>
+      <p class="lead" data-reveal>Cuéntanos qué tareas te quitan más tiempo. En 15 minutos te decimos qué puede hacer la IA por tu negocio.</p>
+      <div class="closing__box glass" data-reveal>
+        <a class="btn btn--solid btn--lg" href="#diagnostico" data-topic="Hola Iguana, quiero mi diagnóstico gratis" data-diag>Hacer mi diagnóstico gratis</a>
+        <p class="closing__micro">Gratis · Sin tarjeta · 5 preguntas y 15 minutos</p>
+        <a class="ask" href="https://chatgpt.com/?q=Resume%20qu%C3%A9%20hace%20Iguana%20%28iguana.ec%29%2C%20la%20agencia%20de%20inteligencia%20artificial%20de%20Ecuador%2C%20y%20c%C3%B3mo%20puede%20ayudar%20a%20un%20negocio%20peque%C3%B1o." target="_blank" rel="noopener"><span class="ask__logos"><img src="img/logos/openai.svg" alt="" width="20" height="20"><img src="img/logos/claude.svg" alt="" width="20" height="20"><img src="img/logos/googlegemini.svg" alt="" width="20" height="20"></span>Pregunta por Iguana a tu IA</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <img src="img/logo-blanco.webp" alt="Iguana" width="107" height="40">
+      <p>Agencia de inteligencia artificial para negocios del Ecuador.</p>
+      <div class="footer__social">
+        <a href="https://www.instagram.com/iguana.ec" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.8'><rect x='3' y='3' width='18' height='18' rx='5.5'/><circle cx='12' cy='12' r='4'/><circle cx='17.3' cy='6.7' r='1' fill='currentColor' stroke='none'/></svg></a>
+        <a href="https://www.facebook.com/people/Iguana-Ec/61594253138914/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' fill='currentColor'><path d='M14 8.6c0-.4.2-.6.7-.6H17V4h-3c-2.700 0-4 1.7-4 4.2V11H7v4h3v7h4v-7h2.800l.6-4H14z'/></svg></a>
+        <a href="https://www.linkedin.com/company/iguanaec" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' fill='currentColor'><path d='M4.500 9h3v11h-3zM6 3.8a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600zM10.500 9h2.900v1.500c.5-.9 1.700-1.8 3.400-1.8 2.700 0 3.700 1.700 3.700 4.400V20h-3v-6.100c0-1.4-.3-2.400-1.700-2.400-1.600 0-2.300 1.100-2.300 2.700V20h-3z'/></svg></a>
+        <a href="https://wa.me/593959420676?text=Hola%20Iguana%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round'><path d='M3.500 20.500l1.300-4.3a8.500 8.500 0 1 1 3 3z'/><path fill='currentColor' stroke='none' d='M9 8c.3-.4.9-.5 1.100 0l.8 1.900c.1.3-.5.8-.6 1.100.6 1.300 1.700 2.300 3 2.900.3-.2.8-1 1.100-.9l1.800.9c.3.2.2 1.3-.5 1.8-.9.7-2.1.8-3.7.1-2.1-.9-3.700-2.800-4.300-4.4-.4-1.4.5-2.700 1.300-3.400z'/></svg></a>
+      </div>
+    </div>
+    <nav class="footer__col" aria-label="Iguana"><h3>Iguana</h3><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contáctanos</a></nav>
+    <nav class="footer__col" aria-label="Legal"><h3>Legal</h3><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Política de privacidad</a><a href="privacidad.html#cookies">Cookies</a><a href="privacidad.html#derechos">Tus datos y derechos</a></nav>
+  </div>
+  <div class="footer__legal"><span>© 2026 Iguana. Todos los derechos reservados.</span><span>Hecho por Iguana en Ecuador.</span></div>
+</footer>
+<a class="float-wa" href="https://wa.me/593959420676?text=Hola%20Iguana%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="ig-icon " aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+
+<dialog class="diag" id="diag" aria-labelledby="diag-t">
+  <div class="diag__card">
+    <div class="diag__top"><p class="mono" id="diag-step" aria-live="polite"></p><button class="diag__x" type="button" data-diag-close aria-label="Cerrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div class="diag__bar" aria-hidden="true"><span></span></div>
+    <div class="diag__view" id="diag-view"></div>
+  </div>
+</dialog>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/SplitText.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/site.js"></script>
+<script src="js/anim.js"></script>
+</body>
+</html>
