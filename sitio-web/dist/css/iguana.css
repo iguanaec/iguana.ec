@@ -1266,3 +1266,31 @@ main section#comparativa { padding-block: 0 var(--pad); }
 main section.manifesto { padding-bottom: 0; }
 .pg-index .sky__stage { margin-top: calc(-1 * clamp(44px, 6.3vw, 100px)); }
 @media (max-width: 700px) { .pg-index .sky__stage { margin-top: -38px; } }
+
+/* ================================================================ Ronda 16 */
+/* Inicio: primero el texto, después el botón */
+.pg-index .sky__cta { margin-top: 0; }
+
+/* Cómo empezamos cabe en la pantalla y la calculadora recupera su aire */
+#proceso.panel.is-deck { padding-block: 40px; }
+main > section#calculadora { padding-block: var(--pad); }
+
+/* Nosotros: celeste intenso y gris en lugar del celeste claro */
+.about article, .member { background: var(--cielo); color: #fff; }
+.about article :is(h3, p, b, span), .member :is(h3, p, b, small) { color: #fff; }
+.about article .ico, .member .avatar { color: var(--ink); }
+.lessons li, .lessons li:nth-child(2), .lessons li:nth-child(3) { background: #e9e9e5; }
+
+/* Test: verde opaco */
+:root { --oliva: #56714d; }
+.diag__card, .diag-inline .diag__card { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; }
+.diag__card::after { display: none; }
+.diag__q, .diag-inline .diag__q { color: var(--ink); }
+.diag__view p, .diag-inline .diag__view p { color: var(--ink-70); }
+.diag__bar, .diag-inline .diag__bar { background: var(--ink-8); }
+.diag__bar span, .diag-inline .diag__bar span { background: var(--oliva); }
+.diag__top .mono, .diag-inline .diag__top .mono { background: var(--oliva); color: #fff; }
+.opt, .diag-inline .opt { background: var(--oliva); color: #fff; box-shadow: none; }
+.opt:hover, .diag-inline .opt:hover { background: #3f5638; color: #fff; }
+.opt[aria-pressed="true"], .diag-inline .opt[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+.diag__back { background: var(--ink-6); }

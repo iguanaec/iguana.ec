@@ -220,6 +220,10 @@
       flow.from(minis, { x: function (i, m) { return end.offsetWidth / 2 - m.offsetLeft - m.offsetWidth / 2; }, y: function (i, m) { return end.offsetHeight / 2 - m.offsetTop - m.offsetHeight / 2; }, scale: .3, duration: .8, stagger: .08, ease: 'power2.out' }, pile.length - .2);
       flow.to({}, { duration: .5 });
 
+      // Las posiciones se recalculan cuando ya cargaron fuentes e imágenes, para que el bloque fijo no pise la sección siguiente
+      window.addEventListener('load', function () { ST.refresh(); });
+      if (document.fonts) document.fonts.ready.then(function () { ST.refresh(); });
+
       // Tocar una tarjeta regada la trae al centro; Volver la regresa a su sitio
       var offset = function (m) {
         var a = m.getBoundingClientRect(), b = focusCard.getBoundingClientRect();
