@@ -17,6 +17,13 @@
       var iguana = sky.querySelector('[data-sky-iguana]'), clouds = $$('[data-cloud]', sky), cards = $$('[data-skycard]', sky);
       g.from([sky.querySelector('[data-sky-title]'), sky.querySelector('[data-sky-stage]'), sky.querySelector('.sky__cta')].filter(Boolean), { y: 14, opacity: 0, duration: .9, stagger: .1, ease: 'power2.out', clearProps: 'transform,opacity' });
       g.from(cards, { opacity: 0, duration: .8, delay: .5, stagger: .1, clearProps: 'opacity' });
+      // Al bajar, el banner se abre por capas: el título se queda, la iguana avanza y las tarjetas salen a los lados
+      var layer = function (el, to) { if (el) g.to(el, Object.assign({ ease: 'none', scrollTrigger: { trigger: sky, start: 'top top', end: 'bottom top', scrub: .5 } }, to)); };
+      if (iguana && window.innerWidth > 700) {
+        layer(sky.querySelector('[data-sky-title]'), { yPercent: 38 });
+        layer(iguana, { scale: 1.1 });
+      }
+      cards.forEach(function (c) { layer(c, { xPercent: c.classList.contains('sky__card--c') ? 130 : -130 }); });
       clouds.forEach(function (c, i) { g.to(c, { x: i % 2 ? 16 : -16, y: i % 2 ? -5 : 5, duration: 4.5 + i * .6, ease: 'sine.inOut', yoyo: true, repeat: -1 }); });
       if (iguana) g.to(iguana, { y: -12, rotate: .8, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       var waves = sky.querySelector('[data-ondas]'), sparks = sky.querySelector('.sky__sparks'), bird = sky.querySelector('.sky__bird');
@@ -118,12 +125,71 @@
     }
 
     /* ---------- Apariciones al entrar en pantalla ---------- */
-    var reveals = $$('[data-reveal]');
+    // Títulos de sección: cada línea sube desde su propia máscara
+    var heads = $$('h2.ttl[data-reveal]');
+    heads.forEach(function (h) {
+      var main = h.querySelector('.ttl__main'), subt = h.querySelector('.ttl__sub');
+      g.set(h, { autoAlpha: 0 });
+      ST.create({ trigger: h, start: 'top 88%', once: true, onEnter: function () {
+        g.set(h, { autoAlpha: 1 });
+        var sp = window.SplitText.create(main, { type: 'lines', mask: 'lines' });
+        sp.masks.forEach(function (k) { k.style.paddingTop = '.4em'; k.style.marginTop = '-.4em'; });
+        g.from(sp.lines, { yPercent: 140, rotate: 2.5, transformOrigin: '0% 100%', duration: .95, stagger: .12, ease: 'power4.out', onComplete: function () { sp.revert(); } });
+        if (subt) g.from(subt, { y: 22, opacity: 0, duration: .8, delay: .3, ease: 'power3.out', clearProps: 'transform,opacity' });
+      } });
+    });
+    var reveals = $$('[data-reveal]').filter(function (e) { return heads.indexOf(e) < 0; });
     g.set(reveals, { opacity: 0, y: 28 });
     ST.batch(reveals, {
       start: 'top 90%', once: true, interval: .08, batchMax: 6,
       onEnter: function (batch) { g.to(batch, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', overwrite: true, clearProps: 'transform,opacity' }); }
     });
+
+    /* ---------- Tarjetas que se levantan al entrar ---------- */
+    var flips = $$('[data-flip], .svc');
+    g.set(flips, { opacity: 0, y: 70, rotateX: -38, transformPerspective: 900, transformOrigin: '50% 100%' });
+    ST.batch(flips, { start: 'top 92%', once: true, onEnter: function (b) { g.to(b, { opacity: 1, y: 0, rotateX: 0, duration: 1, stagger: .12, ease: 'power3.out', clearProps: 'transform,opacity' }); } });
+
+    /* ---------- Servicios: las fotos salen de un mazo y se abren en fila ---------- */
+    var fan = $$('[data-fan]');
+    if (fan.length) {
+      var box = fan[0].parentElement, mid = (fan.length - 1) / 2, big = window.innerWidth > 860;
+      g.from(fan, {
+        x: function (i, el) { return big ? box.offsetWidth / 2 - el.offsetLeft + box.offsetLeft - el.offsetWidth / 2 : (i % 2 ? 40 : -40); },
+        y: big ? 40 : 60, rotate: function (i) { return big ? (i - mid) * 7 : (i % 2 ? 5 : -5); },
+        ease: 'power2.out', stagger: big ? 0 : .1,
+        scrollTrigger: { trigger: box, start: 'top 95%', end: big ? 'top 40%' : 'top 55%', scrub: .6, invalidateOnRefresh: true }
+      });
+    }
+
+    /* ---------- Bloques que crecen hasta su tamaño con el scroll ---------- */
+    $$('.calc2, [data-sea], .faq-card').forEach(function (el) {
+      g.from(el, { scale: .9, y: 50, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 45%', scrub: .5 } });
+    });
+    $$('.tabs__panels').forEach(function (el) {
+      g.from(el, { y: 60, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+    });
+    $$('.closing__box').forEach(function (el) {
+      g.fromTo(el, { scale: .86, rotateX: 24, transformPerspective: 900 }, { scale: 1, rotateX: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 62%', scrub: .5 } });
+    });
+
+    /* ---------- Luces de color detrás del vidrio ---------- */
+    $$('.aurora i').forEach(function (el, i) {
+      g.to(el, { x: i % 2 ? -50 : 50, y: i % 2 ? 26 : -26, duration: 7 + i % 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    });
+
+    /* ---------- Nosotros: el collage se reparte y la iguana cruza nadando ---------- */
+    $$('.collage figure').forEach(function (f, i) {
+      g.from(f, { x: [90, -90, 0][i], y: [60, 60, -70][i], rotate: [14, -14, 8][i], scale: .7, opacity: 0, duration: 1.1, delay: .25 + i * .14, ease: 'back.out(1.3)' });
+      g.to(f.querySelector('img'), { yPercent: 0, scale: 1.12, ease: 'none', scrollTrigger: { trigger: f.parentElement, start: 'top 20%', end: 'bottom top', scrub: true } });
+    });
+    var swim = document.querySelector('[data-swim]');
+    if (swim) {
+      var sea = swim.closest('[data-sea]');
+      g.fromTo(swim, { x: function () { return -swim.offsetHeight; } }, { x: function () { return sea.offsetWidth + swim.offsetHeight * .4; }, ease: 'none', scrollTrigger: { trigger: sea, start: 'top 80%', end: 'bottom 10%', scrub: 1, invalidateOnRefresh: true } });
+      g.fromTo(swim, { rotate: -96, y: -10 }, { rotate: -84, y: 10, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      $$('.sea__ondas path', sea).forEach(function (w, i) { g.to(w, { x: '+=' + (i % 2 ? -120 : 120), duration: 9 + i * 2, ease: 'none', repeat: -1 }); });
+    }
 
     /* ---------- Cifras: cuentan y suben escalonadas ---------- */
     $$('[data-count]').forEach(function (el) {
@@ -149,6 +215,8 @@
     /* ---------- Chat de WhatsApp: se escribe solo ---------- */
     var phone = document.querySelector('[data-phone]');
     if (phone) {
+      // El teléfono llega de lado y se endereza con el scroll
+      g.fromTo(phone, { rotateY: -24, rotateX: 10, scale: .93, transformPerspective: 1100 }, { rotateY: 0, rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: phone, start: 'top bottom', end: 'top 25%', scrub: .6 } });
       var msgs = $$('[data-msg]', phone), booked = phone.querySelector('[data-booked]'), bens = $$('[data-benefit]');
       // Se mide el tamaño final de cada globo del asistente antes de achicarlo al tamaño de "escribiendo"
       var sizes = msgs.map(function (m) { return m.hasAttribute('data-bot') ? { w: m.offsetWidth, h: m.offsetHeight } : null; });
