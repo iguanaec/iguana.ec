@@ -213,7 +213,6 @@ def nav(current):
         <a class="nav__link" href="index.html"{cur("")}>Inicio</a>
         <a class="nav__link" href="servicios.html"{cur("servicios")}>Servicios</a>
         <a class="nav__link" href="nosotros.html"{cur("nosotros")}>Nosotros</a>
-        <a class="nav__link" href="contacto.html"{cur("contacto")}>Contáctanos</a>
       </nav>
     </div>
     <div class="nav__right">
@@ -717,7 +716,6 @@ print('ok')
 redes = re.search(r'<div class="footer__social">.*?</div>', footer(), re.S).group(0).replace('footer__social', 'mini-social')
 body = f'''  <section class="hero hero--sky" aria-labelledby="h1">
     <div class="sky sky--page sky--short" data-sky>
-      <span class="tag sky__tag">Contacto</span>
       <h1 class="sky__title" id="h1" data-sky-title>Hablemos</h1>
       <p class="sky__lead">Cuéntanos de tu negocio. El diagnóstico es gratis y dura 15 minutos.</p>
       <div class="diag-inline" id="diagnostico" data-diag-inline></div>

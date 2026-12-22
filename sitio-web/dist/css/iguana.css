@@ -1316,3 +1316,28 @@ main > section#calculadora { padding-block: var(--pad); }
   .pg-index .sky__stage .sky__cloud[src*="cloud2"] { left: 73% !important; top: 18% !important; width: 19% !important; }
   .pg-index .sky__stage .sky__cloud[src*="cloud3"] { left: 10% !important; top: 74% !important; width: 17% !important; }
 }
+
+/* ================================================================ Ronda 18 */
+/* Contacto: una sola pantalla, sin scroll */
+.pg-contacto .site-footer, .pg-contacto footer { display: none; }
+.pg-contacto .sky--short { height: 100svh; min-height: 0 !important; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 84px 16px 20px !important; }
+.pg-contacto .sky--short > * { flex: 0 0 auto; }
+.pg-contacto .sky__title { margin: 0; font-size: clamp(40px, 9vh, 96px); }
+.pg-contacto .sky__lead { margin: 8px 0 0; font-size: clamp(14px, 2vh, 18px); }
+.pg-contacto .diag-inline { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: clamp(10px, 2.5vh, 24px); }
+.pg-contacto .diag-inline .diag__card { min-height: 0; overflow-y: auto; }
+.pg-contacto .mini-social__t { margin: clamp(8px, 1.8vh, 18px) 0 8px; }
+.pg-contacto .mini-social { margin: 0; }
+@media (max-height: 820px) {
+  .pg-contacto .diag__card { padding: 16px; }
+  .pg-contacto .diag__q { font-size: clamp(24px, 4vh, 34px); margin-block: 8px; }
+  .pg-contacto .diag__view { gap: 8px; }
+  .pg-contacto .opt { min-height: 44px; padding-block: 6px; }
+  .pg-contacto .mini-social__t { display: none; }
+  .pg-contacto .mini-social { margin-top: 10px; }
+}
+@media (max-height: 700px) {
+  .pg-contacto .sky--short { padding: 70px 12px 10px !important; }
+  .pg-contacto .sky__lead { display: none; }
+  .pg-contacto .mini-social a { width: 34px; height: 34px; }
+}
