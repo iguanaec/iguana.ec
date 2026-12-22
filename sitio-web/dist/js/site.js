@@ -11,7 +11,43 @@
   (function () {
     var bar = $('nav');
     if (!bar) return;
-    var paint = function () { bar.classList.toggle('is-solid', window.scrollY > 24); };
+    var paint = function () { bar.classList.toggle('is-solid', window.scrollY > 24); tone(); };
+    // Header de escritorio sin fondo: logo, enlaces y botón toman el color que contrasta con lo que tienen detrás
+    var bits = $$('.nav__logo, .nav__link, .nav__right .btn', bar), wide = window.matchMedia('(min-width: 901px)');
+    // Color que hay detrás de un punto del header: [r, g, b]
+    var SKY = [[0, 44, 99, 180], [.45, 75, 143, 220], [.78, 159, 208, 243], [1, 255, 255, 255]];
+    var mix = function (at) {
+      for (var i = 1; i < SKY.length; i++) if (at <= SKY[i][0]) {
+        var a = SKY[i - 1], b = SKY[i], k = (at - a[0]) / (b[0] - a[0]);
+        return [1, 2, 3].map(function (n) { return Math.round(a[n] + (b[n] - a[n]) * k); });
+      }
+      return [255, 255, 255];
+    };
+    var behind = function (x, y) {
+      var list = document.elementsFromPoint(x, y);
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i];
+        if (bar.contains(el) || el.closest('.sheet, .float-wa')) continue;
+        if (el.tagName === 'IMG' && /fotos\//.test(el.src)) return [40, 48, 62];
+        var r = el.getBoundingClientRect(), at = Math.max(0, (y - r.top) / r.height);
+        if (el.matches('.sky, .calc2')) return mix(at);
+        if (el.matches('.sea, .diag__card')) return [58, 121, 200];
+        var c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (c && (c.length < 4 || +c[3] > .5)) return c.slice(0, 3).map(Number);
+        if (el.tagName === 'SECTION' && /220, 239, 255/.test(getComputedStyle(el).backgroundImage + getComputedStyle(el, '::before').backgroundImage) && y - r.top > 90 && r.bottom - y > 90) return [220, 239, 255];
+      }
+      return [255, 255, 255];
+    };
+    function tone() {
+      if (!wide.matches) return;
+      bits.forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        if (!r.width) return;
+        var c = behind(r.left + r.width / 2, 42);
+        b.classList.toggle('on-dark', c[0] * .299 + c[1] * .587 + c[2] * .114 < 158);
+        b.style.setProperty('--halo', 'rgb(' + c.join(' ') + ')');
+      });
+    }
     window.addEventListener('scroll', paint, { passive: true });
     paint();
   })();
@@ -118,12 +154,12 @@
         '<div class="diag__exits"><a class="btn btn--solid btn--lg" href="index.html#calculadora" data-diag-close>Usar la calculadora</a><a class="btn btn--line btn--lg" href="servicios.html#planes">Ver precios y planes</a>' +
         '<a class="btn btn--line btn--lg" href="https://www.instagram.com/iguana.ec" target="_blank" rel="noopener">Seguir a Iguana</a></div>', 'Gracias por tu interés', 100);
     };
-    var topic = '', quiet = false, inline = document.querySelector('[data-diag-inline]');
+    // El plan o servicio elegido en otra página llega en ?interes=
+    var topic = (new URLSearchParams(location.search).get('interes') || '').replace(/^(me interesa|quiero)\s+/i, '').slice(0, 120), quiet = false, inline = document.querySelector('[data-diag-inline]');
     var open = function (from) {
       var bur = document.querySelector('.nav__burger');
       if (bur && bur.getAttribute('aria-expanded') === 'true') bur.click();
       opener = from || document.activeElement;
-      topic = '';
       var q = (from && from.dataset.topic) || '';
       if (q && q.indexOf('diagnóstico gratis') < 0) topic = q.replace(/^Hola Iguana,?\s*/i, '').replace(/\.$/, '');
       if (inline) {
@@ -352,7 +388,15 @@
 
   /* ---------- Nubes: solo en huecos libres, nunca detrás de un texto o un control ---------- */
   (function () {
-    var BLOCK = 'a, button, input, summary, label, figure, table, .phone, .card, .deck, .rail, .books, .marquee, .calc2, .faq-card, .plan, .svc, .way, .lessons li, .member, .about article, .diag-inline, .sky__card, .sky__iguana, .collage, .tabs__panels, .show, .demo, .closing__box, .cmp-more, .mini-social';
+    var BLOCK = 'a, button, input, summary, label, figure, table, .phone, .card, .deck, .rail, .books, .marquee, .calc2, .faq-card, .plan, .svc, .way, .lessons li, .member, .about article, .diag-inline, .sky__card, .sky__iguana, .collage, .tabs__panels, .show, .demo, .closing__box, .cmp-more, .mini-social, .sea';
+    // Medida sin transformaciones: así una tarjeta a mitad de su animación cuenta en su sitio final
+    var still = function (e) {
+      if (e.offsetWidth === undefined) return e.getBoundingClientRect();
+      var x = 0, y = 0, n = e;
+      while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      x -= window.scrollX; y -= window.scrollY;
+      return { left: x, top: y, right: x + e.offsetWidth, bottom: y + e.offsetHeight, width: e.offsetWidth, height: e.offsetHeight };
+    };
     var textRects = function (root) {
       var out = [], walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), node, range = document.createRange();
       while ((node = walker.nextNode())) {
@@ -368,8 +412,8 @@
         var clouds = $$('.decor img, .sky__cloud', sec).filter(function (c) { return !(window.innerWidth <= 700 && c.matches('.pg-index .sky__cloud')); });
         if (!clouds.length) return;
         clouds.forEach(function (c) { ['display', 'left', 'top', 'right', 'bottom'].forEach(function (k) { c.style.removeProperty(k); }); if (c.dataset.style) c.setAttribute('style', c.dataset.style); else c.dataset.style = c.getAttribute('style') || ''; });
-        var busy = textRects(sec).concat($$(BLOCK, sec).map(function (e) { return e.getBoundingClientRect(); })).filter(function (r) { return r.width > 1 && r.height > 1; });
-        var box = sec.getBoundingClientRect(), top0 = box.top + (sec.classList.contains('hero') ? 90 : 6), vw = document.documentElement.clientWidth, taken = [];
+        var busy = textRects(sec).concat($$(BLOCK, sec).map(function (e) { return e.closest('.is-deck, .sky, .rail, .marquee') ? e.getBoundingClientRect() : still(e); })).filter(function (r) { return r.width > 1 && r.height > 1; });
+        var box = sec.getBoundingClientRect(), top0 = box.top + (sec.classList.contains('hero') ? 90 : 40), low = box.bottom - 40, vw = document.documentElement.clientWidth, taken = [];
         clouds.forEach(function (c) {
           var r = c.getBoundingClientRect();
           if (!r.width) return;
@@ -378,8 +422,8 @@
             var t = { left: x, top: y, right: x + w, bottom: y + h };
             return !busy.some(function (b) { return hits(t, b, m); }) && !taken.some(function (b) { return hits(t, b, 170); });
           };
-          if (free(r.left, r.top) && r.top >= top0 && r.bottom <= box.bottom) { taken.push(r); return; }
-          for (var y = top0; y <= box.bottom - h - 6; y += 24) {
+          if (free(r.left, r.top) && r.top >= top0 && r.bottom <= low) { taken.push(r); return; }
+          for (var y = top0; y <= low - h; y += 24) {
             for (var x = 4; x <= vw - w - 4; x += 24) {
               var d = Math.abs(x - r.left) + Math.abs(y - r.top);
               if (d < bestD && free(x, y)) { best = { x: x, y: y }; bestD = d; }

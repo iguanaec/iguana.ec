@@ -1316,3 +1316,124 @@ main > section#calculadora { padding-block: var(--pad); }
   .pg-index .sky__stage .sky__cloud[src*="cloud2"] { left: 73% !important; top: 18% !important; width: 19% !important; }
   .pg-index .sky__stage .sky__cloud[src*="cloud3"] { left: 10% !important; top: 74% !important; width: 17% !important; }
 }
+
+/* ================================================================ Ronda 18 */
+/* Contacto: una sola pantalla, sin scroll */
+.pg-contacto .site-footer, .pg-contacto footer { display: none; }
+.pg-contacto .sky--short { height: 100svh; min-height: 0 !important; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 84px 16px 20px !important; }
+.pg-contacto .sky--short > * { flex: 0 0 auto; }
+.pg-contacto .sky__title { margin: 0; font-size: clamp(40px, 9vh, 96px); }
+.pg-contacto .sky__lead { margin: 8px 0 0; font-size: clamp(14px, 2vh, 18px); }
+.pg-contacto .diag-inline { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: clamp(10px, 2.5vh, 24px); }
+.pg-contacto .diag-inline .diag__card { min-height: 0; overflow-y: auto; }
+.pg-contacto .mini-social__t { margin: clamp(8px, 1.8vh, 18px) 0 8px; }
+.pg-contacto .mini-social { margin: 0; }
+@media (max-height: 820px) {
+  .pg-contacto .diag__card { padding: 16px; }
+  .pg-contacto .diag__q { font-size: clamp(24px, 4vh, 34px); margin-block: 8px; }
+  .pg-contacto .diag__view { gap: 8px; }
+  .pg-contacto .opt { min-height: 44px; padding-block: 6px; }
+  .pg-contacto .mini-social__t { display: none; }
+  .pg-contacto .mini-social { margin-top: 10px; }
+}
+@media (max-height: 700px) {
+  .pg-contacto .sky--short { padding: 70px 12px 10px !important; }
+  .pg-contacto .sky__lead { display: none; }
+  .pg-contacto .mini-social a { width: 34px; height: 34px; }
+}
+
+/* ================================================================ Ronda 19 */
+/* Header de escritorio: angosto, sin fondo ni vidrio, y cada pieza se adapta a lo que tiene detrás */
+@media (min-width: 901px) {
+  body .nav, body .nav.is-solid { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; pointer-events: none; }
+  body .nav .nav__bar, body .nav.is-solid .nav__bar { width: min(920px, 100% - 48px); padding-inline: 0; background: transparent; border: 1px solid transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body .nav :is(a, button) { pointer-events: auto; }
+  body .nav .nav__logo img, body .nav.is-solid .nav__logo img { filter: brightness(0) opacity(.9); transition: filter .3s ease; }
+  body .nav .nav__logo.on-dark img, body .nav.is-solid .nav__logo.on-dark img { filter: none; }
+  body:has(.hero--sky) .nav:not(.is-solid) .nav__link, body .nav.is-solid .nav__link { color: var(--ink); background: none; transition: color .3s ease; }
+  body:has(.hero--sky) .nav:not(.is-solid) .nav__link.on-dark, body .nav.is-solid .nav__link.on-dark { color: #fff; }
+  body .nav .nav__link:hover, body .nav .nav__link[aria-current="page"], body .nav.is-solid .nav__link:hover, body .nav.is-solid .nav__link[aria-current="page"] { background: none !important; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  body .nav .nav__right .btn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; transition: color .3s ease; }
+  body .nav .nav__right .btn.on-dark { color: #fff; }
+}
+
+/* Vidrio: tono azul para textos blancos sobre foto, y claro sobre luces de color */
+:root { --glass-dark: rgb(18 38 74 / .46); --glass-light: linear-gradient(145deg, rgb(255 255 255 / .72), rgb(255 255 255 / .34)); }
+.aurora { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.aurora i { position: absolute; width: 44%; aspect-ratio: 1; border-radius: 50%; filter: blur(60px); opacity: .5; background: #4b8fdc; }
+.aurora i:nth-child(1) { left: 4%; top: 0; }
+.aurora i:nth-child(2) { left: 36%; bottom: 0; background: #a6ff5c; opacity: .42; }
+.aurora i:nth-child(3) { right: 2%; top: 6%; background: #7cc4f7; opacity: .6; }
+.demo, .books, .closing { position: relative; isolation: isolate; }
+.books .aurora i { width: 30%; }
+.demo .aurora i { width: 34%; }
+.benefit, .book.glass, #cta-final .closing__box { background: var(--glass-light); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid rgb(255 255 255 / .85); box-shadow: inset 0 1px 1px #fff, 0 18px 36px -26px rgb(20 50 110 / .55); }
+.benefits { gap: 12px; }
+.benefit { padding: 18px 20px; border-radius: 24px; }
+.benefit .ig-icon { background: #fff; }
+.book.glass { border-radius: 24px; }
+.book p, .benefit p { color: #45474a; }
+#cta-final .closing__box { border-radius: 30px; padding: 28px; }
+#cta-final .closing__micro { color: #45474a; }
+
+/* Servicios del Inicio y casos: foto completa con el texto en vidrio */
+.svc { position: relative; min-height: 480px; grid-template: minmax(0, 1fr) / minmax(0, 1fr); border-radius: 28px; background: #22303f; }
+.svc img { grid-area: 1 / 1; height: 100%; min-height: 100%; position: absolute; inset: 0; }
+.svc__body { grid-area: 1 / 1; position: relative; align-self: end; margin: 12px; padding: 20px; gap: 10px; border-radius: 20px; }
+.svc__body, .show .lg { background: var(--glass-dark); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); border: 1px solid rgb(255 255 255 / .34); box-shadow: inset 0 1px 1px rgb(255 255 255 / .5); color: #fff; }
+.svc__body :is(h3, p, .link) { color: #fff; }
+.svc__body .tag { background: #fff; color: var(--ink); }
+.show { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 26px; overflow: hidden; }
+.show > img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
+.show:hover > img { scale: 1.05; }
+.show__tag { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 100rem; font-weight: 700; }
+.show__cap { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; gap: 4px; padding: 14px 16px; border-radius: 18px; }
+.show .lg, .show .lg span, .show .lg b { color: #fff; }
+.tabpanel__media .example { background: var(--glass-dark); color: #fff; border: 1px solid rgb(255 255 255 / .34); box-shadow: inset 0 1px 1px rgb(255 255 255 / .5); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
+.tabpanel__media .example .mono { color: rgb(255 255 255 / .85); }
+
+/* Nosotros: el mar */
+main section.manifesto { display: block; }
+.sea { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(24px, 5vw, 72px); align-items: end; min-height: 520px; box-sizing: border-box; padding: clamp(22px, 4vw, 52px); border-radius: 40px; background: linear-gradient(180deg, #4b8fdc 0%, #2c63b4 100%); }
+.sea .ttl { align-self: start; }
+.sea .ttl__main { color: var(--lime); }
+.sea .ttl__sub { color: #fff; }
+.sea__card { padding: clamp(20px, 2.6vw, 32px); border-radius: 26px; background: rgb(255 255 255 / .16); }
+main .sea__card p, main .sea__card .lead { color: #fff; font-size: 17px; line-height: 1.6; }
+.sea__iguana { position: absolute; z-index: -1; left: 0; top: 50%; width: clamp(130px, 17vw, 230px); height: auto; margin-top: clamp(-172px, -12.7vw, -98px); rotate: none; transform: rotate(-90deg); filter: invert(1); opacity: .92; }
+.sea__ondas { position: absolute; z-index: -2; left: 10%; bottom: 14%; width: 80%; opacity: .55; }
+@media (max-width: 860px) {
+  .sea { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: space-between; min-height: 620px; border-radius: 30px; }
+  .sea__iguana { top: 36%; }
+  .sea__ondas { bottom: 48%; left: 0; width: 100%; }
+}
+
+/* Contacto: tarjeta de vidrio sobre el cielo */
+.pg-contacto .diag-inline .diag__card { background: linear-gradient(160deg, rgb(28 76 150 / .62), rgb(40 104 184 / .5)); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); border: 1px solid rgb(255 255 255 / .45); box-shadow: inset 0 1px 1px rgb(255 255 255 / .6), 0 30px 60px -36px rgb(20 50 110 / .7); }
+
+/* Calculadora: el enlace y la fórmula se leen sobre blanco */
+.calc2__out .calc__more { color: var(--ink); justify-self: center; }
+.calc2__out .calc__formula { color: var(--ink-70); }
+.aurora i { filter: blur(80px); }
+.member .mono { color: #fff; }
+.collage figcaption.lg { background: var(--glass-dark); }
+/* El menú sin fondo se separa del texto que pasa debajo con un halo del mismo color de la sección */
+@media (min-width: 901px) {
+  body .nav :is(.nav__link, .nav__right .btn) { text-shadow: 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 6px var(--halo), 0 0 6px var(--halo), 0 0 10px var(--halo), 0 0 14px var(--halo); }
+  body .nav .nav__logo img, body .nav.is-solid .nav__logo img { filter: brightness(0) drop-shadow(0 0 3px var(--halo)) drop-shadow(0 0 5px var(--halo)); }
+  body .nav .nav__logo.on-dark img, body .nav.is-solid .nav__logo.on-dark img { filter: drop-shadow(0 0 3px var(--halo)) drop-shadow(0 0 5px var(--halo)); }
+}
+@media (max-width: 1180px) { .sky__card--a, .sky__card--b { display: none !important; } }
+@media (max-width: 1000px) { .pg-servicios .sky__card--c { display: none !important; } }
+.closing { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 420px) { #cta-final .closing__box { padding: 22px 14px; } .display--title { overflow-wrap: anywhere; } }
+.sea__card { -webkit-backdrop-filter: blur(16px) saturate(110%); backdrop-filter: blur(16px) saturate(110%); }
+.sea__ondas { left: -12%; bottom: 7%; width: 124%; height: 110px; opacity: .6; fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: round; }
+@media (max-width: 860px) {
+  .sea { min-height: 0; row-gap: 200px; }
+  .sea__iguana { top: 232px; }
+  .sea__ondas { left: -12%; width: 124%; top: 210px; bottom: auto; height: 90px; }
+}
+.pg-contacto .mini-social { margin-top: 18px; }
+@media (max-height: 820px) { .pg-contacto .mini-social { margin-top: 10px; } }
+@media (min-width: 861px) { .showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

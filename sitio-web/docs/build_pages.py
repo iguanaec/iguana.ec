@@ -6,7 +6,7 @@ Regla de textos: nada de guiones en lo que se lee (ni —, ni –, ni - entre pa
 """
 import os
 import re
-from urllib.parse import unquote
+from urllib.parse import unquote, quote
 from urllib.parse import quote
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v2') + os.sep
@@ -84,6 +84,7 @@ def closing(title, lead, isla_a='isla-santacruz', isla_b='isla-isabela'):
     <img class="closing__isla closing__isla--a" src="img/grabados/{isla_a}.webp" alt="" loading="lazy" data-drift>
     <img class="closing__isla closing__isla--b" src="img/grabados/{isla_b}.webp" alt="" loading="lazy" data-drift>
     <div class="closing">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <h2 class="display display--title" id="cta-t" data-reveal>{title}</h2>
       <p class="lead" data-reveal>{lead}</p>
       <div class="closing__box glass" data-reveal>
@@ -213,7 +214,6 @@ def nav(current):
         <a class="nav__link" href="index.html"{cur("")}>Inicio</a>
         <a class="nav__link" href="servicios.html"{cur("servicios")}>Servicios</a>
         <a class="nav__link" href="nosotros.html"{cur("nosotros")}>Nosotros</a>
-        <a class="nav__link" href="contacto.html"{cur("contacto")}>Contáctanos</a>
       </nav>
     </div>
     <div class="nav__right">
@@ -269,13 +269,14 @@ DIAG = f'''<dialog class="diag" id="diag" aria-labelledby="diag-t">
 
 
 def diag_link(m):
-    """El botón abre solo el diagnóstico: sin enlace externo que el navegador o el visor puedan seguir."""
+    """Todo botón de diagnóstico lleva a Contáctanos, donde vive el test. Si nombra un plan o servicio, viaja en ?interes="""
     tag = m.group(0)
     href = re.search(r'href="(https://wa\.me/[^"]*)"', tag)
     if not href:
         return tag
     topic = unquote(href.group(1).partition('text=')[2]).replace('"', '&quot;')
-    tag = tag.replace(href.group(0), f'href="#diagnostico" data-topic="{topic}"')
+    tema = '' if not topic or 'diagnóstico gratis' in topic else '?interes=' + quote(re.sub(r'^Hola Iguana,?\s*', '', topic).rstrip('.'))
+    tag = tag.replace(href.group(0), f'href="contacto.html{tema}"')
     return tag.replace(' target="_blank"', '').replace(' rel="noopener"', '')
 
 
@@ -369,7 +370,7 @@ def page(name, title, desc, body, current='', announce=False):
 
 {footer()}
 
-{DIAG}
+{DIAG if name == 'contacto.html' else ''}
 
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
@@ -503,6 +504,7 @@ body = f'''  <section class="hero hero--sky" aria-labelledby="h1">
     {glow()}
     <h2 class="ttl" id="asist-t" data-reveal><span class="ttl__main">Tu negocio abrió y se quedó quieto</span><span class="ttl__sub">Iguana toma lo que ya tienes y lo pone a trabajar solo.</span></h2>
     <div class="demo">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div>
         <ul class="benefits">{benefits}</ul>
         <div class="demo__cta">{btn("Ver Agentes IA", "servicios.html#agentes-ia", "solid", ext=False, extra=" data-magnetic")}</div>
@@ -528,6 +530,7 @@ body = f'''  <section class="hero hero--sky" aria-labelledby="h1">
       <h2 class="ttl" id="sol-t" data-reveal><span class="ttl__main">Soluciones listas</span><span class="ttl__sub">Flujos que ya sabemos armar. Los adaptamos a tu negocio en días.</span></h2>
     </div>
     <div class="books">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="marquee"><ul class="marquee__track marquee__track--cards" data-marquee>{books_a}</ul></div>
       <div class="marquee"><ul class="marquee__track marquee__track--cards" data-marquee data-reverse>{books_b}</ul></div>
     </div>
@@ -562,7 +565,7 @@ SHOW = [('hero.webp', 'Cafetería', 'Reservas y pedidos que llegan solos por Wha
         ('galeria-alta.webp', 'Tienda', 'Clientes atendidos por chat mientras cobras en caja.', 'Clienta paga con el celular en el mostrador de una tienda'),
         ('tienda.webp', 'Restaurante', 'Cotizaciones de eventos en minutos.', 'Dueño de un local revisa un pedido con su empleado'),
         ('cta.webp', 'Local comercial', 'Promociones y recordatorios a tus clientes de siempre.', 'Fachada de un local con vitrina iluminada')]
-show = ''.join(f'<a class="show" href="{WA_DIAG}" target="_blank" rel="noopener" data-diag data-reveal><img src="img/fotos/{f}" alt="{alt}" loading="lazy"><b>{t}</b><span>{d}</span><span class="mono">Ejemplo</span></a>' for f, t, d, alt in SHOW)
+show = ''.join(f'<a class="show" href="{WA_DIAG}" target="_blank" rel="noopener" data-diag data-fan><img src="img/fotos/{f}" alt="{alt}" loading="lazy"><span class="show__tag lg">Ejemplo</span><span class="show__cap lg"><b>{t}</b><span>{d}</span></span></a>' for f, t, d, alt in SHOW)
 FAQ_SERV = [('¿Puedo empezar con un solo servicio?', 'Sí. La mayoría empieza con el asistente de WhatsApp y suma automatizaciones después.'),
             ('¿Qué herramientas necesito?', 'Con WhatsApp Business y un calendario puedes empezar. Si ya usas otras apps, las conectamos.'),
             ('¿Quién configura todo?', 'Nosotros. Tú apruebas el tono, revisas las primeras respuestas y nos dices qué ajustar.'),
@@ -655,11 +658,11 @@ page('servicios.html', 'Servicios y precios · Iguana', 'Agentes IA, automatizac
 ABOUT = [('building', 'Una agencia de IA en Ecuador', 'Ayudamos a las personas y a los negocios a ahorrar tiempo, ordenar sus procesos y adaptarse a un mercado que cambia cada mes.'),
          ('sliders', 'Soluciones a la medida', 'El asistente de WhatsApp es uno de nuestros servicios. También automatizamos tareas, hacemos consultoría y armamos soluciones que nadie más tiene.'),
          ('clock', 'Primero tu tiempo', 'Empezamos con un diagnóstico gratis de 15 minutos y dejamos tu primera automatización funcionando en unos 11 días.')]
-about = ''.join(f'<article class="glass" data-reveal>{icon(ic, "ig-icon--lg")}<h3 class="h3">{t}</h3><p>{d}</p></article>' for ic, t, d in ABOUT)
+about = ''.join(f'<article class="glass" data-flip>{icon(ic, "ig-icon--lg")}<h3 class="h3">{t}</h3><p>{d}</p></article>' for ic, t, d in ABOUT)
 TEAM = [('GC', 'CEO · Fundador', 'Gustavo Campana', 'Estrategia y crecimiento. Lidera la visión de Iguana y la relación con cada negocio que se suma.'),
         ('DE', 'CTO · Fundadora', 'Doménica Escobar', 'Tecnología e inteligencia artificial. Diseña cómo funciona todo por dentro para que responda bien.'),
         ('EA', 'CPO · Fundador', 'Esteban Andrade', 'Producto y experiencia. Convierte lo que necesita cada negocio en algo simple de usar desde el primer día.')]
-team = ''.join(f'<article class="member glass" data-reveal><div class="member__top"><span class="member__init" aria-hidden="true">{ini}</span><span class="mono">{r}</span></div><h3>{n}</h3><p>{d}</p></article>' for ini, r, n, d in TEAM)
+team = ''.join(f'<article class="member glass" data-flip><div class="member__top"><span class="member__init" aria-hidden="true">{ini}</span><span class="mono">{r}</span></div><h3>{n}</h3><p>{d}</p></article>' for ini, r, n, d in TEAM)
 body = f'''  <section class="hero hero--sky hero--about" aria-labelledby="h1">
     <div class="sky sky--page sky--about" data-sky>
       <div class="about-hero__copy">
@@ -687,19 +690,23 @@ body = f'''  <section class="hero hero--sky hero--about" aria-labelledby="h1">
   </section>
 
   <section class="wrap manifesto" aria-labelledby="man-t">
-    <h2 class="ttl" id="man-t" data-reveal><span class="ttl__main">Todas nadan</span><span class="ttl__sub">Solo una se lanzó.</span></h2>
-    <div>
-      <p class="lead" data-reveal>Todas las iguanas saben nadar. La iguana marina de Galápagos fue la única que se metió al mar a buscar comida, donde las demás no se atrevían.</p>
-      <p data-reveal>La IA ya está al alcance de cualquier negocio. Gana quien la usa primero y la adapta a su forma de trabajar. En eso te ayudamos, y la iguana nos enseñó cómo.</p>
+    <div class="sea" data-sea>
+      <svg class="sea__ondas" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 20 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0" transform="translate(0 0)"/><path d="M0 20 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0" transform="translate(-30 26)"/><path d="M0 20 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0 q30 -18 60 0 t60 0" transform="translate(-60 52)"/></svg>
+      <img class="sea__iguana" src="img/grabados/iguana-nado.webp" alt="" loading="lazy" data-swim>
+      <h2 class="ttl" id="man-t" data-reveal><span class="ttl__main">Todas nadan</span><span class="ttl__sub">Solo una se lanzó.</span></h2>
+      <div class="sea__card lg">
+      <p class="lead">Todas las iguanas saben nadar. La iguana marina de Galápagos fue la única que se metió al mar a buscar comida, donde las demás no se atrevían.</p>
+      <p>La IA ya está al alcance de cualquier negocio. Gana quien la usa primero y la adapta a su forma de trabajar. En eso te ayudamos, y la iguana nos enseñó cómo.</p>
+      </div>
     </div>
   </section>
 
   <section class="wrap" id="leccion" aria-labelledby="lec-t">
     <div class="panel__head"><h2 class="ttl" id="lec-t" data-reveal><span class="ttl__main">De la iguana a tu negocio</span><span class="ttl__sub">Lo que ella hizo en Galápagos es lo que hacemos contigo, en tres pasos.</span></h2></div>
     <ol class="lessons">
-      <li data-reveal><img src="img/grabados/iguana-rocas.webp" alt="" loading="lazy"><p class="lessons__k">La iguana se lanzó</p><h3>Empiezas antes que los demás</h3><p>Un diagnóstico gratis de 15 minutos para elegir la primera tarea.</p></li>
-      <li data-reveal><img src="img/grabados/iguana-nado.webp" alt="" loading="lazy"><p class="lessons__k">Aprendió a nadar a su manera</p><h3>La IA se adapta a ti</h3><p>Partimos de lo que ya usas. Tu primera automatización queda lista en unos 11 días.</p></li>
-      <li data-reveal><img src="img/grabados/isla-santiago.webp" alt="" loading="lazy"><p class="lessons__k">Y siguió adelante</p><h3>Mejoramos contigo</h3><p>Cada mes revisamos qué funcionó y elegimos lo siguiente que conviene automatizar.</p></li>
+      <li data-flip><img src="img/grabados/iguana-rocas.webp" alt="" loading="lazy"><p class="lessons__k">La iguana se lanzó</p><h3>Empiezas antes que los demás</h3><p>Un diagnóstico gratis de 15 minutos para elegir la primera tarea.</p></li>
+      <li data-flip><img src="img/grabados/iguana-nado.webp" alt="" loading="lazy"><p class="lessons__k">Aprendió a nadar a su manera</p><h3>La IA se adapta a ti</h3><p>Partimos de lo que ya usas. Tu primera automatización queda lista en unos 11 días.</p></li>
+      <li data-flip><img src="img/grabados/isla-santiago.webp" alt="" loading="lazy"><p class="lessons__k">Y siguió adelante</p><h3>Mejoramos contigo</h3><p>Cada mes revisamos qué funcionó y elegimos lo siguiente que conviene automatizar.</p></li>
     </ol>
   </section>
 
@@ -717,7 +724,6 @@ print('ok')
 redes = re.search(r'<div class="footer__social">.*?</div>', footer(), re.S).group(0).replace('footer__social', 'mini-social')
 body = f'''  <section class="hero hero--sky" aria-labelledby="h1">
     <div class="sky sky--page sky--short" data-sky>
-      <span class="tag sky__tag">Contacto</span>
       <h1 class="sky__title" id="h1" data-sky-title>Hablemos</h1>
       <p class="sky__lead">Cuéntanos de tu negocio. El diagnóstico es gratis y dura 15 minutos.</p>
       <div class="diag-inline" id="diagnostico" data-diag-inline></div>
