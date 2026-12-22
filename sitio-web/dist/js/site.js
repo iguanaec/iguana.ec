@@ -365,7 +365,7 @@
     var hits = function (a, b, m) { return a.left < b.right + m && a.right > b.left - m && a.top < b.bottom + m && a.bottom > b.top - m; };
     var place = function () {
       $$('main section').forEach(function (sec) {
-        var clouds = $$('.decor img, .sky__cloud', sec);
+        var clouds = $$('.decor img, .sky__cloud', sec).filter(function (c) { return !(window.innerWidth <= 700 && c.matches('.pg-index .sky__cloud')); });
         if (!clouds.length) return;
         clouds.forEach(function (c) { ['display', 'left', 'top', 'right', 'bottom'].forEach(function (k) { c.style.removeProperty(k); }); if (c.dataset.style) c.setAttribute('style', c.dataset.style); else c.dataset.style = c.getAttribute('style') || ''; });
         var busy = textRects(sec).concat($$(BLOCK, sec).map(function (e) { return e.getBoundingClientRect(); })).filter(function (r) { return r.width > 1 && r.height > 1; });

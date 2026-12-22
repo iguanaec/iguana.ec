@@ -1294,3 +1294,25 @@ main > section#calculadora { padding-block: var(--pad); }
 .opt:hover, .diag-inline .opt:hover { background: #3f5638; color: #fff; }
 .opt[aria-pressed="true"], .diag-inline .opt[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
 .diag__back { background: var(--ink-6); }
+
+/* ================================================================ Ronda 17 */
+/* Test: fondo azul, opciones en verde pastel con texto verde */
+.diag__card, .diag-inline .diag__card { background: linear-gradient(180deg, #2c63b4 0%, #3f82d0 100%); border: 1px solid rgb(255 255 255 / .35); }
+.diag__q, .diag-inline .diag__q { color: var(--lime); }
+.diag__view p, .diag-inline .diag__view p { color: #fff; }
+.diag__bar, .diag-inline .diag__bar { background: rgb(255 255 255 / .3); }
+.diag__bar span, .diag-inline .diag__bar span { background: #dcf6d3; }
+.diag__top .mono, .diag-inline .diag__top .mono { background: #dcf6d3; color: #2c5f27; }
+.opt, .diag-inline .opt { background: #dcf6d3; color: #2c5f27; font-weight: 700; }
+.opt:hover, .diag-inline .opt:hover { background: #c3edb6; color: #23501f; }
+.opt[aria-pressed="true"], .diag-inline .opt[aria-pressed="true"] { background: var(--lime); color: #1f4a1b; }
+.diag__back { background: #fff; }
+
+/* Inicio en celular: nubes grandes junto a la iguana */
+@media (max-width: 700px) {
+  .pg-index .sky__stage .sky__cloud { display: block !important; }
+  .pg-index .sky__stage .sky__cloud[src*="cloud0"], .pg-index .sky__stage .sky__cloud[src*="cloud4"] { display: none !important; }
+  .pg-index .sky__stage .sky__cloud[src*="cloud1"] { left: 9% !important; top: 15% !important; width: 23% !important; }
+  .pg-index .sky__stage .sky__cloud[src*="cloud2"] { left: 73% !important; top: 18% !important; width: 19% !important; }
+  .pg-index .sky__stage .sky__cloud[src*="cloud3"] { left: 10% !important; top: 74% !important; width: 17% !important; }
+}
