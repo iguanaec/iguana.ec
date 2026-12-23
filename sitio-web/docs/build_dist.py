@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVE = Path(sys.argv[1])
 DIST = ROOT / 'dist'
 BASE = 'https://iguana.ec'
-PAGES = {'index.html': '/', 'servicios.html': '/servicios', 'nosotros.html': '/nosotros',
+PAGES = {'index.html': '/', 'servicios.html': '/servicios', 'assistant.html': '/assistant', 'nosotros.html': '/nosotros',
          'contacto.html': '/contacto', 'privacidad.html': '/privacidad', 'terminos.html': '/terminos'}
 
 shutil.copytree(ROOT / 'v2', DIST, dirs_exist_ok=True)
@@ -42,7 +42,7 @@ for name, path in PAGES.items():
     (DIST / name).write_text(html)
 
 # Las direcciones del sitio anterior siguen funcionando
-(DIST / '_redirects').write_text('/precios /servicios 301\n/precios.html /servicios 301\n/es-para-ti / 301\n/es-para-ti.html / 301\n')
+(DIST / '_redirects').write_text('/chatbot /assistant 301\n/iguana-assistant /assistant 301\n/precios /servicios 301\n/precios.html /servicios 301\n/es-para-ti / 301\n/es-para-ti.html / 301\n')
 (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
 urls = ''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{date.today()}</lastmod></url>\n' for p in PAGES.values())
 (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
