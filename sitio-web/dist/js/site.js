@@ -11,9 +11,17 @@
   (function () {
     var bar = $('nav');
     if (!bar) return;
-    var paint = function () { bar.classList.toggle('is-solid', window.scrollY > 24); tone(); };
+    var last = window.scrollY, back = false;
+    // Al subir, el header vuelve con un desenfoque suave; al bajar y al inicio de la página va sin fondo
+    var paint = function () {
+      var y = window.scrollY;
+      if (Math.abs(y - last) > 2) { back = y < last; last = y; }
+      bar.classList.toggle('is-solid', y > 24);
+      bar.classList.toggle('is-back', y > 24 && (back || !animate));
+      tone();
+    };
     // Header de escritorio sin fondo: logo, enlaces y botón toman el color que contrasta con lo que tienen detrás
-    var bits = $$('.nav__logo, .nav__link, .nav__right .btn', bar), wide = window.matchMedia('(min-width: 901px)');
+    var bits = $$('.nav__logo, .nav__link, .nav__right .btn, .nav__burger', bar);
     // Color que hay detrás de un punto del header: [r, g, b]
     var SKY = [[0, 44, 99, 180], [.45, 75, 143, 220], [.78, 159, 208, 243], [1, 255, 255, 255]];
     var mix = function (at) {
@@ -31,7 +39,7 @@
         if (el.tagName === 'IMG' && /fotos\//.test(el.src)) return [40, 48, 62];
         var r = el.getBoundingClientRect(), at = Math.max(0, (y - r.top) / r.height);
         if (el.matches('.sky, .calc2')) return mix(at);
-        if (el.matches('.sea, .diag__card')) return [58, 121, 200];
+        if (el.matches('.sea, .noche, .bento__azul, .asst__iguana, .diag__card')) return [58, 121, 200];
         var c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
         if (c && (c.length < 4 || +c[3] > .5)) return c.slice(0, 3).map(Number);
         if (el.tagName === 'SECTION' && /220, 239, 255/.test(getComputedStyle(el).backgroundImage + getComputedStyle(el, '::before').backgroundImage) && y - r.top > 90 && r.bottom - y > 90) return [220, 239, 255];
@@ -39,17 +47,55 @@
       return [255, 255, 255];
     };
     function tone() {
-      if (!wide.matches) return;
       bits.forEach(function (b) {
         var r = b.getBoundingClientRect();
         if (!r.width) return;
         var c = behind(r.left + r.width / 2, 42);
         b.classList.toggle('on-dark', c[0] * .299 + c[1] * .587 + c[2] * .114 < 158);
-        b.style.setProperty('--halo', 'rgb(' + c.join(' ') + ')');
       });
     }
-    window.addEventListener('scroll', paint, { passive: true });
+    var due = false;
+    var later = function () { if (!due) { due = true; requestAnimationFrame(function () { due = false; paint(); }); } };
+    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('resize', later);
+    window.addEventListener('load', later);
     paint();
+  })();
+
+  /* ---------- Iguana Assistant: demostración por tipo de negocio ---------- */
+  (function () {
+    var root = document.querySelector('[data-demo]');
+    if (!root) return;
+    var TALK = {
+      barberia: ['Barbería', ['Hola, ¿cuánto cuesta corte y barba?', 'Hola, el corte con barba cuesta $12 y toma 45 minutos. ¿Te reservo?', 'Sí, el sábado', 'Tengo libre a las 10:00. Te lo dejo anotado y te escribo el viernes.'], ['calendar', 'Cita agendada', 'Sábado 10:00 · Corte y barba'], 'Da el precio, ofrece un horario libre y deja la cita en la agenda.'],
+      clinica: ['Clínica', ['Necesito cambiar mi cita de mañana', 'Claro. Tienes control a las 9:00. ¿Prefieres el jueves a las 11:00 o a las 16:00?', 'Jueves a las 16:00', 'Listo, tu cita quedó para el jueves a las 16:00.'], ['refresh', 'Cita cambiada', 'Jueves 16:00 · Control'], 'Encuentra la cita, propone otras horas y libera el espacio anterior.'],
+      restaurante: ['Restaurante', ['¿Hacen eventos para 30 personas?', '¡Sí! ¿Qué día lo necesitas y a qué hora?', 'El 14, en la noche. Quiero un menú especial', 'Le paso tu pedido a la persona encargada para que arme el menú contigo.'], ['users', 'Pasó a una persona', 'Evento · 30 personas'], 'Pide los datos que faltan y te pasa la conversación cuando hace falta.'],
+      tienda: ['Tienda', ['¿Tienen la chompa azul en talla M?', 'Sí, quedan 2 en talla M. Cuesta $28. ¿Te aparto una?', 'Sí, paso hoy en la tarde', 'Apartada a tu nombre hasta las 19:00. ¡Te esperamos!'], ['check', 'Producto apartado', 'Chompa azul · Talla M'], 'Revisa si hay, dice el precio y aparta el producto.']
+    };
+    var chat = root.querySelector('[data-demo-chat]'), end = root.querySelector('[data-demo-done]'), note = root.querySelector('[data-demo-note]');
+    var picks = $$('[data-demo-pick]', root), tl = null;
+    var show = function (key) {
+      var t = TALK[key];
+      picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.demoPick === key)); });
+      root.querySelector('[data-demo-name]').textContent = t[0];
+      note.textContent = t[3];
+      chat.innerHTML = t[1].map(function (m, i) { return '<div class="msg ' + (i % 2 ? 'msg--bot' : 'msg--in') + '">' + m + '</div>'; }).join('');
+      root.querySelector('[data-demo-ico] use').setAttribute('href', '#i-' + t[2][0]);
+      end.querySelector('b').textContent = t[2][1];
+      end.querySelector('b + span').textContent = t[2][2];
+      if (tl) tl.kill();
+      if (!animate) return;
+      g.set(end, { clearProps: 'all' });
+      tl = g.timeline().fromTo(note, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .4 }, 0);
+      $$('.msg', chat).forEach(function (m, i) { tl.fromTo(m, { opacity: 0, y: 18, scale: .86, transformOrigin: i % 2 ? '100% 100%' : '0% 100%' }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: 'back.out(1.6)' }, .15 + i * .75); });
+      tl.fromTo(end, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, 3.2);
+    };
+    root.addEventListener('click', function (e) { var b = e.target.closest('[data-demo-pick]'); if (b) show(b.dataset.demoPick); });
+    show('barberia');
+    if (animate && 'IntersectionObserver' in window) {
+      tl.pause(0);
+      new IntersectionObserver(function (en, io) { if (en[0].isIntersecting) { io.disconnect(); if (tl.paused()) tl.play(); } }, { threshold: .35 }).observe(root.querySelector('.phone'));
+    }
   })();
 
   /* ---------- Nav: menú móvil a pantalla completa ---------- */
@@ -388,7 +434,7 @@
 
   /* ---------- Nubes: solo en huecos libres, nunca detrás de un texto o un control ---------- */
   (function () {
-    var BLOCK = 'a, button, input, summary, label, figure, table, .phone, .card, .deck, .rail, .books, .marquee, .calc2, .faq-card, .plan, .svc, .way, .lessons li, .member, .about article, .diag-inline, .sky__card, .sky__iguana, .collage, .tabs__panels, .show, .demo, .closing__box, .cmp-more, .mini-social, .sea';
+    var BLOCK = '.bento li, .noche, .asst, .demo2, a, button, input, summary, label, figure, table, .phone, .card, .deck, .rail, .books, .marquee, .calc2, .faq-card, .plan, .svc, .way, .lessons li, .member, .about article, .diag-inline, .sky__card, .sky__iguana, .collage, .tabs__panels, .show, .demo, .closing__box, .cmp-more, .mini-social, .sea';
     // Medida sin transformaciones: así una tarjeta a mitad de su animación cuenta en su sitio final
     var still = function (e) {
       if (e.offsetWidth === undefined) return e.getBoundingClientRect();
