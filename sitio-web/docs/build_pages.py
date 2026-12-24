@@ -310,9 +310,6 @@ DECOR = {
     },
     'assistant.html': {
         'h1': [c(1, 'left:3%;top:13%', 120), c(3, 'left:46%;top:12%', 62), c(2, 'right:2%;top:15%', 110, 0, True)],
-        'fun-t': [c(1, 'right:4%;top:-10px', 150), c(3, 'left:62%;top:4%', 60, flip=True)],
-        'pas-t': [c(2, 'right:8%;top:0', 120, flip=True)],
-        'planes': [c(1, 'right:4%;top:6%', 180), c(2, 'left:2%;top:4%', 100, flip=True)],
     },
     'nosotros.html': {
         'h1': [c(1, 'left:3%;top:16%', 120), c(3, 'left:44%;top:14%', 62), c(2, 'right:2%;bottom:6%', 130, 1, True)],
@@ -378,7 +375,7 @@ def page(name, title, desc, body, current='', announce=False):
 
 {footer()}
 
-{DIAG if name == 'contacto.html' else ''}
+{DIAG if name in ('contacto.html', 'assistant.html') else ''}
 
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
@@ -390,6 +387,8 @@ def page(name, title, desc, body, current='', announce=False):
 </html>
 '''
     html = re.sub(r'<a\b[^>]*\bdata-diag\b[^>]*>', diag_link, html)
+    if name == 'assistant.html':  # En el embudo todos los botones llevan al test de la misma página
+        html = re.sub(r'(<a class="btn[^>]*href=")contacto\.html[^"]*"', r'\1#diagnostico"', html)
     html = decorate(name, html)
     open(ROOT + name, 'w', encoding='utf-8').write(html)
 
@@ -663,44 +662,26 @@ body = f'''  <section class="hero hero--sky" aria-labelledby="h1">
 page('servicios.html', 'Servicios y precios · Iguana', 'Agentes IA, automatización, consultoría y soluciones a medida para negocios del Ecuador. Planes desde $15 al mes, IVA y configuración incluidos.', body, 'servicios')
 
 # ================================================================== IGUANA ASSISTANT
-NIGHT = [('21:40', 'chat', 'Pregunta el precio', 'Una clienta escribe por Instagram. Recibe la lista de precios al momento.'),
-         ('23:05', 'calendar', 'Reserva su cita', 'Otro cliente elige hora entre tus espacios libres. Queda anotado en tu agenda.'),
-         ('07:30', 'bell', 'Sale el recordatorio', 'Quien tiene cita hoy recibe un mensaje para confirmar o cambiar la hora.'),
-         ('08:15', 'users', 'Te pasa un caso', 'Alguien pide algo especial. Te avisa y sigues tú la conversación.')]
-night = ''.join(f'<li class="lg" data-night><time>{h}</time>{icon(ic, "ig-icon--lg")}<h3>{t}</h3><p>{d}</p></li>' for h, ic, t, d in NIGHT)
-BENTO = [('whatsapp', 'WhatsApp e Instagram', 'Atiende en los dos, con el mismo tono y la misma información.', 'azul ancho'),
-         ('calendar', 'Agenda sin cruces', 'Ofrece solo tus horarios libres. Confirma, cambia y cancela citas.', 'gris'),
-         ('wallet', 'Recuerda los pagos', 'Mensajes amables antes y después de la fecha de cobro.', 'gris'),
-         ('chat', 'Habla como tú', 'Apruebas el tono y las respuestas antes de encenderlo.', 'lima'),
-         ('users', 'Sabe cuándo llamarte', 'Si la conversación necesita a una persona, te la pasa con todo el historial.', 'azul ancho'),
-         ('sliders', 'Un panel para verlo todo', 'Citas y conversaciones en un solo lugar, desde el plan Estándar.', 'gris')]
-bento = ''.join(f'<li class="bento__{k.replace(" ", " bento__")}" data-flip>{icon(ic, "ig-icon--lg")}<h3>{t}</h3><p>{d}</p></li>' for ic, t, d, k in BENTO)
-SETUP = [('telefono', 'Nos cuentas tu negocio', 'Precios, horarios, servicios y las preguntas que más te hacen.'),
-         ('engranaje', 'Lo configuramos', 'Conectamos tu WhatsApp y tu calendario. Tú pruebas y apruebas las respuestas.'),
-         ('reloj', 'Lo enciendes', 'En unos 11 días está atendiendo. Seguimos ajustándolo contigo.')]
-setup = ''.join(f'<li data-flip><img src="img/grabados/{im}.webp" alt="" loading="lazy"><h3>{t}</h3><p>{d}</p></li>' for im, t, d in SETUP)
-FAQ_ASSIST = [('¿Se nota que es un asistente?', 'Responde con el tono que tú apruebas. Si un cliente prefiere hablar con una persona, le pasa la conversación a tu equipo.'),
-              FAQ_HOME[3],
-              ('¿Qué pasa si no sabe la respuesta?', 'Te pasa la conversación para que respondas tú. Luego agregamos esa respuesta para la próxima vez.'),
-              FAQ_HOME[0], FAQ_HOME[1], FAQ_HOME[4]]
-DEMO = [('barberia', 'Barbería'), ('clinica', 'Clínica'), ('restaurante', 'Restaurante'), ('tienda', 'Tienda')]
+# Embudo de una sola acción: promesa con el test dentro del banner, demostración, oferta, dudas y cierre
+OFFER = ['Tu asistente configurado con tus precios, horarios y servicios', 'Conectado a tu WhatsApp', 'Citas y recordatorios en tu agenda',
+         'Respuestas con el tono que tú apruebas', 'Pasa la conversación a una persona cuando hace falta']
+offer = ''.join(f'<li>{icon("check")}{t}</li>' for t in OFFER)
+FAQ_ASSIST = [FAQ_HOME[3], ('¿Qué pasa si no sabe la respuesta?', 'Te pasa la conversación para que respondas tú, con todo el historial del chat.'), FAQ_HOME[0]]
+DEMO = [('barberia', 'Barbería'), ('clinica', 'Clínica'), ('restaurante', 'Restaurante')]
 demo_btns = ''.join(f'<button type="button" class="demo-pick" data-demo-pick="{k}" aria-pressed="{"true" if i == 0 else "false"}">{n}</button>' for i, (k, n) in enumerate(DEMO))
-body = f'''  <section class="hero hero--sky hero--about hero--assist" aria-labelledby="h1">
+body = f"""  <section class="hero hero--sky hero--about hero--assist" aria-labelledby="h1">
     <div class="sky sky--page sky--about sky--assist" data-sky>
       <div class="about-hero__copy">
         <span class="tag sky__tag">Iguana Assistant</span>
-        <h1 class="sky__title" id="h1" data-sky-title>Tu WhatsApp atiende solo</h1>
-        <div class="sky__cta">
-          <p class="sky__lead">Iguana Assistant responde a tus clientes, agenda sus citas y te avisa cuando hace falta una persona. En WhatsApp e Instagram, a cualquier hora.</p>
-          <div class="sky__btns">{btn("Quiero mi asistente", wa("Hola Iguana, me interesa Iguana Assistant"), "lime", lg=True)}{btn("Ver cómo responde", "#demo", "line", lg=True, ext=False)}</div>
-        </div>
+        <h1 class="sky__title" id="h1" data-sky-title>No pierdas clientes por responder tarde</h1>
+        <p class="sky__lead">Iguana Assistant responde tu WhatsApp, agenda citas y te avisa cuando hace falta una persona.</p>
       </div>
-      <div class="asst" data-asst>
-        <img class="asst__iguana" src="img/hero/iguana-roca.webp" alt="Una iguana marina sobre una roca volcánica" fetchpriority="high">
-        <p class="asst__b asst__b--in" data-bubble>¿Atienden mañana?</p>
-        <p class="asst__b asst__b--out" data-bubble>¡Hola! Sí, de 9:00 a 18:00. ¿Te reservo una hora?</p>
-        <p class="asst__b asst__b--ok" data-bubble>{icon("check")}<span><b>Cita agendada</b>Mañana, 10:00</span></p>
+      <div class="lead-box" data-lead>
+        <img class="lead-box__iguana" src="img/hero/iguana-roca.webp" alt="" aria-hidden="true">
+        <p class="lead-box__t">Pide tu diagnóstico gratis en 5 preguntas</p>
+        <div class="diag-inline" id="diagnostico" data-diag-inline data-topic="Iguana Assistant"></div>
       </div>
+      <ul class="lead-ticks"><li>{icon("check")}Listo en unos 11 días</li><li>{icon("check")}Nosotros lo configuramos</li><li>{icon("check")}Sin permanencia</li></ul>
     </div>
   </section>
 
@@ -708,10 +689,10 @@ body = f'''  <section class="hero hero--sky hero--about hero--assist" aria-label
     <div class="demo2" data-demo>
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="demo2__copy">
-        <span class="tag">Demostración</span>
         <h2 class="ttl" id="demo-t" data-reveal><span class="ttl__main">Míralo responder</span><span class="ttl__sub">Elige un negocio parecido al tuyo.</span></h2>
         <div class="demo2__picks" role="group" aria-label="Tipo de negocio">{demo_btns}</div>
         <p class="demo2__note" data-demo-note></p>
+        {btn("Quiero uno así", "#diagnostico", "solid", lg=True)}
       </div>
       <div class="phone-wrap">
         <div class="phone">
@@ -727,44 +708,26 @@ body = f'''  <section class="hero hero--sky hero--about hero--assist" aria-label
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="noche-t">
-    <div class="noche" data-noche>
-      <span class="noche__astro" data-astro aria-hidden="true"></span>
-      <h2 class="ttl" id="noche-t" data-reveal><span class="ttl__main">Mientras tú duermes</span><span class="ttl__sub">Así se ve una noche con Iguana Assistant.</span></h2>
-      <ol class="noche__list">{night}</ol>
-      <p class="mono">Ejemplo ilustrativo</p>
+  <section class="wrap" id="oferta" aria-labelledby="of-t">
+    <div class="offer">
+      <div>
+        <h2 class="ttl" id="of-t" data-reveal><span class="ttl__main">Todo esto recibes</span></h2>
+        <ul class="offer__list">{offer}</ul>
+      </div>
+      <div class="offer__box lg">
+        <p>Desde</p><b>$15</b><p>al mes, IVA y configuración incluidos</p>
+        {btn("Ver si es para mí", "#diagnostico", "lime", lg=True)}
+        <small>Pagas mes a mes y cancelas cuando quieras.</small>
+      </div>
     </div>
   </section>
 
-  <section class="wrap" id="funciones" aria-labelledby="fun-t">
-    <div class="section-head"><h2 class="ttl" id="fun-t" data-reveal><span class="ttl__main">Todo lo que resuelve</span><span class="ttl__sub">Para que tú te quedes con lo que sí necesita de ti.</span></h2></div>
-    <ul class="bento">{bento}</ul>
+  <section class="wrap wrap--dudas" id="faq" aria-labelledby="faq-t">
+    <h2 class="ttl" id="faq-t" data-reveal><span class="ttl__main">Antes de empezar</span></h2>
+    <div class="faq-list" data-faq>{faq_items(FAQ_ASSIST)}</div>
+    {btn("Hacer mi diagnóstico gratis", "#diagnostico", "solid", lg=True)}
   </section>
-
-  <section class="wrap" id="pasos" aria-labelledby="pas-t">
-    <div class="section-head"><h2 class="ttl" id="pas-t" data-reveal><span class="ttl__main">Listo en tres pasos</span><span class="ttl__sub">Nosotros hacemos la parte técnica.</span></h2></div>
-    <ol class="lessons">{setup}</ol>
-  </section>
-
-  <section class="wrap" id="planes" aria-labelledby="planes-t">
-    <div class="section-head">
-      <h2 class="ttl" id="planes-t" data-reveal><span class="ttl__main">Elige tu plan</span><span class="ttl__sub">Pagas mes a mes y cambias cuando quieras.</span></h2>
-    </div>
-    <div class="plans" data-plans>
-{plans_grid(full=False)}
-    </div>
-    <p class="plans-after">¿Quieres ver todo lo que incluye cada uno? <a class="link" href="servicios.html#comparativa">Compara los planes</a></p>
-  </section>
-
-  <section class="wrap" id="faq" aria-labelledby="faq-t">
-    <div class="faq-card glass">
-      <div class="faq-card__head"><span class="tag">Iguana Assistant</span><h2 class="ttl" id="faq-t" data-reveal><span class="ttl__main">Tus dudas</span><span class="ttl__sub">Lo que más nos preguntan sobre el asistente.</span></h2></div>
-      <div class="faq-list" data-faq>{faq_items(FAQ_ASSIST)}</div>
-    </div>
-  </section>
-
-{closing("Que tu próximo cliente " + inl("telefono") + " no espere.", "En 15 minutos vemos qué preguntas puede responder por ti.", "iguana-rocas", "isla-santiago")}
-'''
+"""
 page('assistant.html', 'Iguana Assistant · El chatbot para tu WhatsApp',
      'Iguana Assistant es el chatbot con inteligencia artificial que responde a tus clientes en WhatsApp e Instagram, agenda citas y te avisa cuando hace falta una persona. Desde $15 al mes.',
      body, 'assistant')

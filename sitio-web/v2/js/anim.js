@@ -145,20 +145,13 @@
       onEnter: function (batch) { g.to(batch, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', overwrite: true, clearProps: 'transform,opacity' }); }
     });
 
-    /* ---------- Iguana Assistant: burbujas del banner y la noche que pasa ---------- */
-    var asst = document.querySelector('[data-asst]');
-    if (asst) {
-      g.from(asst.querySelector('.asst__iguana'), { y: 60, opacity: 0, duration: 1, ease: 'power3.out' });
-      g.from($$('[data-bubble]', asst), { scale: .4, opacity: 0, y: 30, duration: .6, stagger: .55, delay: .7, ease: 'back.out(1.7)' });
-      g.to(asst, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: asst, start: 'top 20%', end: 'bottom top', scrub: .6 } });
-    }
-    var noche = document.querySelector('[data-noche]');
-    if (noche) {
-      var astro = noche.querySelector('[data-astro]');
-      g.timeline({ scrollTrigger: { trigger: noche, start: 'top 75%', end: 'bottom 60%', scrub: .8 } })
-        .fromTo(astro, { x: function () { return noche.offsetWidth > 700 ? -60 : 0; }, y: function () { return noche.offsetWidth > 700 ? noche.offsetHeight * .5 : 50; }, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1, ease: 'sine.out' }, 0)
-        .fromTo(astro, { backgroundColor: '#ffffff', boxShadow: '0 0 40px 6px rgba(255,255,255,.35)' }, { backgroundColor: '#a6ff5c', boxShadow: '0 0 90px 30px rgba(166,255,92,.45)', duration: .5 }, .5);
-      g.from($$('[data-night]', noche), { y: 80, opacity: 0, duration: .8, stagger: .16, ease: 'power3.out', scrollTrigger: { trigger: noche.querySelector('.noche__list'), start: 'top 85%', once: true } });
+    /* ---------- Iguana Assistant: el test sube y la iguana se asoma encima; la oferta se marca punto por punto ---------- */
+    var lead = document.querySelector('[data-lead]');
+    if (lead) {
+      g.from(lead, { y: 50, opacity: 0, duration: .8, ease: 'power3.out' });
+      g.from(lead.querySelector('.lead-box__iguana'), { yPercent: 45, opacity: 0, duration: .9, delay: .45, ease: 'back.out(1.4)' });
+      g.from($$('.offer__list li'), { x: -30, opacity: 0, duration: .5, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.offer__list', start: 'top 85%', once: true } });
+      g.from('.offer__box', { y: 60, scale: .92, opacity: 0, duration: .8, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.offer', start: 'top 70%', once: true } });
     }
 
     /* ---------- Tarjetas que se levantan al entrar ---------- */

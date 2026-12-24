@@ -39,7 +39,7 @@
         if (el.tagName === 'IMG' && /fotos\//.test(el.src)) return [40, 48, 62];
         var r = el.getBoundingClientRect(), at = Math.max(0, (y - r.top) / r.height);
         if (el.matches('.sky, .calc2')) return mix(at);
-        if (el.matches('.sea, .noche, .bento__azul, .asst__iguana, .diag__card')) return [58, 121, 200];
+        if (el.matches('.sea, .offer, .diag__card')) return [58, 121, 200];
         var c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
         if (c && (c.length < 4 || +c[3] > .5)) return c.slice(0, 3).map(Number);
         if (el.tagName === 'SECTION' && /220, 239, 255/.test(getComputedStyle(el).backgroundImage + getComputedStyle(el, '::before').backgroundImage) && y - r.top > 90 && r.bottom - y > 90) return [220, 239, 255];
@@ -69,8 +69,7 @@
     var TALK = {
       barberia: ['Barbería', ['Hola, ¿cuánto cuesta corte y barba?', 'Hola, el corte con barba cuesta $12 y toma 45 minutos. ¿Te reservo?', 'Sí, el sábado', 'Tengo libre a las 10:00. Te lo dejo anotado y te escribo el viernes.'], ['calendar', 'Cita agendada', 'Sábado 10:00 · Corte y barba'], 'Da el precio, ofrece un horario libre y deja la cita en la agenda.'],
       clinica: ['Clínica', ['Necesito cambiar mi cita de mañana', 'Claro. Tienes control a las 9:00. ¿Prefieres el jueves a las 11:00 o a las 16:00?', 'Jueves a las 16:00', 'Listo, tu cita quedó para el jueves a las 16:00.'], ['refresh', 'Cita cambiada', 'Jueves 16:00 · Control'], 'Encuentra la cita, propone otras horas y libera el espacio anterior.'],
-      restaurante: ['Restaurante', ['¿Hacen eventos para 30 personas?', '¡Sí! ¿Qué día lo necesitas y a qué hora?', 'El 14, en la noche. Quiero un menú especial', 'Le paso tu pedido a la persona encargada para que arme el menú contigo.'], ['users', 'Pasó a una persona', 'Evento · 30 personas'], 'Pide los datos que faltan y te pasa la conversación cuando hace falta.'],
-      tienda: ['Tienda', ['¿Tienen la chompa azul en talla M?', 'Sí, quedan 2 en talla M. Cuesta $28. ¿Te aparto una?', 'Sí, paso hoy en la tarde', 'Apartada a tu nombre hasta las 19:00. ¡Te esperamos!'], ['check', 'Producto apartado', 'Chompa azul · Talla M'], 'Revisa si hay, dice el precio y aparta el producto.']
+      restaurante: ['Restaurante', ['¿Hacen eventos para 30 personas?', '¡Sí! ¿Qué día lo necesitas y a qué hora?', 'El 14, en la noche. Quiero un menú especial', 'Le paso tu pedido a la persona encargada para que arme el menú contigo.'], ['users', 'Pasó a una persona', 'Evento · 30 personas'], 'Pide los datos que faltan y te pasa la conversación cuando hace falta.']
     };
     var chat = root.querySelector('[data-demo-chat]'), end = root.querySelector('[data-demo-done]'), note = root.querySelector('[data-demo-note]');
     var picks = $$('[data-demo-pick]', root), tl = null;
@@ -202,6 +201,7 @@
     };
     // El plan o servicio elegido en otra página llega en ?interes=
     var topic = (new URLSearchParams(location.search).get('interes') || '').replace(/^(me interesa|quiero)\s+/i, '').slice(0, 120), quiet = false, inline = document.querySelector('[data-diag-inline]');
+    if (!topic && inline) topic = inline.dataset.topic || '';
     var open = function (from) {
       var bur = document.querySelector('.nav__burger');
       if (bur && bur.getAttribute('aria-expanded') === 'true') bur.click();
@@ -434,7 +434,7 @@
 
   /* ---------- Nubes: solo en huecos libres, nunca detrás de un texto o un control ---------- */
   (function () {
-    var BLOCK = '.bento li, .noche, .asst, .demo2, a, button, input, summary, label, figure, table, .phone, .card, .deck, .rail, .books, .marquee, .calc2, .faq-card, .plan, .svc, .way, .lessons li, .member, .about article, .diag-inline, .sky__card, .sky__iguana, .collage, .tabs__panels, .show, .demo, .closing__box, .cmp-more, .mini-social, .sea';
+    var BLOCK = '.lead-box, .offer, .demo2, a, button, input, summary, label, figure, table, .phone, .card, .deck, .rail, .books, .marquee, .calc2, .faq-card, .plan, .svc, .way, .lessons li, .member, .about article, .diag-inline, .sky__card, .sky__iguana, .collage, .tabs__panels, .show, .demo, .closing__box, .cmp-more, .mini-social, .sea';
     // Medida sin transformaciones: así una tarjeta a mitad de su animación cuenta en su sitio final
     var still = function (e) {
       if (e.offsetWidth === undefined) return e.getBoundingClientRect();
