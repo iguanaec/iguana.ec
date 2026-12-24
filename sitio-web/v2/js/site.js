@@ -11,7 +11,15 @@
   (function () {
     var bar = $('nav');
     if (!bar) return;
-    var paint = function () { bar.classList.toggle('is-solid', window.scrollY > 24); tone(); };
+    var last = window.scrollY, back = false;
+    // Al subir, el header vuelve con un desenfoque suave; al bajar y al inicio de la página va sin fondo
+    var paint = function () {
+      var y = window.scrollY;
+      if (Math.abs(y - last) > 2) { back = y < last; last = y; }
+      bar.classList.toggle('is-solid', y > 24);
+      bar.classList.toggle('is-back', y > 24 && (back || !animate));
+      tone();
+    };
     // Header de escritorio sin fondo: logo, enlaces y botón toman el color que contrasta con lo que tienen detrás
     var bits = $$('.nav__logo, .nav__link, .nav__right .btn, .nav__burger', bar);
     // Color que hay detrás de un punto del header: [r, g, b]

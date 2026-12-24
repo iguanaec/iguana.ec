@@ -1534,3 +1534,8 @@ body .nav .nav__link.on-dark[aria-current="page"], body .nav .nav__link.on-dark:
 .sheet::after { top: 92px; bottom: auto; right: 7%; width: 132px; }
 @media (max-width: 350px) { .closing__box { padding-inline: 14px; } .closing__box .btn { max-width: 100%; box-sizing: border-box; padding-left: 18px; font-size: 15px; } }
 @media (max-width: 350px) { .closing__box .btn { font-size: 14px; padding-left: 16px; gap: 10px; } .closing__box .btn .btn__i, .closing__box .btn > span:last-child { flex: none; } }
+
+/* Header al subir: desenfoque gaussiano discreto, sin color ni borde, que se desvanece hacia abajo */
+.nav::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -14px; pointer-events: none; opacity: 0; transition: opacity .35s ease; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(#000 68%, transparent); mask-image: linear-gradient(#000 68%, transparent); }
+.nav.is-back::before { opacity: 1; }
+html.is-menu .nav::before { opacity: 0; }
