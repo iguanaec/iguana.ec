@@ -1307,14 +1307,6 @@ main > section#calculadora { padding-block: var(--pad); }
 .opt[aria-pressed="true"], .diag-inline .opt[aria-pressed="true"] { background: var(--lime); color: #1f4a1b; }
 .diag__back { background: #fff; }
 
-/* Inicio en celular: nubes grandes junto a la iguana */
-@media (max-width: 700px) {
-  .pg-index .sky__stage .sky__cloud { display: block !important; }
-  .pg-index .sky__stage .sky__cloud[src*="cloud0"], .pg-index .sky__stage .sky__cloud[src*="cloud4"] { display: none !important; }
-  .pg-index .sky__stage .sky__cloud[src*="cloud1"] { left: 9% !important; top: 15% !important; width: 23% !important; }
-  .pg-index .sky__stage .sky__cloud[src*="cloud2"] { left: 73% !important; top: 18% !important; width: 19% !important; }
-  .pg-index .sky__stage .sky__cloud[src*="cloud3"] { left: 10% !important; top: 74% !important; width: 17% !important; }
-}
 
 /* ================================================================ Ronda 18 */
 /* Contacto: una sola pantalla, sin scroll */
@@ -1541,3 +1533,29 @@ html.is-menu .nav::before { opacity: 0; }
 @media (max-width: 560px) { .demo2__picks { grid-template-columns: repeat(3, auto); gap: 8px; } .demo-pick { padding: 0 10px; font-size: 15px; } }
 @media (max-width: 860px) { .lead-box .diag-inline { scroll-margin-top: 122px; } }
 @media (max-width: 350px) { .lead-box__t { font-size: 14px; padding-inline: 8px; } .offer { padding-inline: 18px; } .offer__box { padding-inline: 14px; } }
+
+/* ================================================================ Nubes reales: en el inicio cruzan por detrás de la iguana */
+.pg-index .sky__stage { z-index: auto; }
+.sky__stage > img { z-index: 2; }
+.drift { position: absolute; z-index: 0; left: calc(50% - 50vw); width: 100vw; top: 24%; bottom: -4%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.sky__stage .drift__n { position: absolute; left: 0; height: auto; max-width: none; animation: cruzar var(--t) linear var(--d) infinite; will-change: transform; }
+.drift__n--0 { top: 2%; width: clamp(130px, 17vw, 270px); --t: 80s; --d: -12s; }
+.drift__n--1 { top: 30%; width: clamp(150px, 20vw, 320px); --t: 105s; --d: -78s; }
+.drift__n--2 { top: 56%; width: clamp(110px, 14vw, 220px); --t: 68s; --d: -48s; }
+.drift__n--3 { top: 20%; width: clamp(64px, 8vw, 128px); --t: 130s; --d: -92s; opacity: .85; }
+.drift__n--4 { top: 70%; width: clamp(56px, 6.5vw, 100px); --t: 118s; --d: -20s; opacity: .85; }
+@keyframes cruzar { from { transform: translateX(-110%); } to { transform: translateX(100vw); } }
+@media (max-width: 700px) {
+  .drift { top: 18%; }
+  .drift__n--0 { width: 40vw; --t: 46s; --d: -15s; }
+  .drift__n--1 { width: 46vw; top: 36%; --t: 60s; --d: -44s; }
+  .drift__n--2 { width: 34vw; top: 52%; --t: 40s; --d: -4s; }
+  .drift__n--3 { width: 20vw; top: 70%; --t: 70s; --d: -30s; }
+  .drift__n--4 { display: none; }
+}
+/* Sin movimiento: quedan quietas a los lados */
+@media (prefers-reduced-motion: reduce) {
+  .sky__stage .drift__n { animation: none; }
+  .drift__n--0 { transform: translateX(8vw); } .drift__n--1 { transform: translateX(66vw); } .drift__n--2 { transform: translateX(4vw); }
+  .drift__n--3 { transform: translateX(80vw); } .drift__n--4 { display: none; }
+}

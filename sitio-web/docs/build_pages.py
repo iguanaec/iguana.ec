@@ -324,6 +324,9 @@ DECOR = {
 }
 
 
+FONDO_AZUL = {'h1', 'proceso', 'man-t'}  # aquí van las nubes reales; sobre blanco, la versión celeste
+
+
 def decorate(name, html):
     """Mete las nubes dentro de la sección que lleva ese id (o que contiene el titular con ese id)."""
     for key, items in DECOR.get(name, {}).items():
@@ -337,7 +340,8 @@ def decorate(name, html):
             end = sky.end()
         layers = ''
         for z in (0, 1):
-            imgs = ''.join(f'<img src="{src}" alt="" style="{pos};width:{w}px" class="{"is-flip" if flip else ""}" loading="lazy" data-depth="{8 + w // 12}">'
+            tono = (lambda u: u) if key in FONDO_AZUL else (lambda u: u.replace('.webp', '-clara.webp') if '/cloud' in u else u)
+            imgs = ''.join(f'<img src="{tono(src)}" alt="" style="{pos};width:{w}px" class="{"is-flip" if flip else ""}" loading="lazy" data-depth="{8 + w // 12}">'
                            for src, pos, w, zz, flip in items if zz == z)
             if imgs:
                 layers += f'<div class="decor decor--{z}" aria-hidden="true">{imgs}</div>'
@@ -490,7 +494,7 @@ body = f'''  <section class="hero hero--sky" aria-labelledby="h1">
     <div class="sky" data-sky>
       <h1 class="sky__title" id="h1" data-sky-title>TU NEGOCIO NECESITA <em>{swap(["evolucionar", "adaptarse", "crecer", "automatizar"])}</em></h1>
       <div class="sky__stage" data-sky-stage>
-        <img class="sky__cloud" data-cloud src="img/hero/cloud0.webp" alt="" style="left:20.933%;top:14.24%;width:25.179%"><img class="sky__cloud" data-cloud src="img/hero/cloud1.webp" alt="" style="left:66.447%;top:22.954%;width:14.653%"><img class="sky__cloud" data-cloud src="img/hero/cloud2.webp" alt="" style="left:13.816%;top:29.756%;width:7.117%"><img class="sky__cloud" data-cloud src="img/hero/cloud3.webp" alt="" style="left:78.23%;top:38.682%;width:6.998%"><img class="sky__cloud" data-cloud src="img/hero/cloud4.webp" alt="" style="left:42.943%;top:14.24%;width:4.246%">
+        <div class="drift" aria-hidden="true"><img class="drift__n drift__n--0" src="img/hero/cloud0.webp" alt=""><img class="drift__n drift__n--1" src="img/hero/cloud1.webp" alt=""><img class="drift__n drift__n--2" src="img/hero/cloud2.webp" alt=""><img class="drift__n drift__n--3" src="img/hero/cloud3.webp" alt=""><img class="drift__n drift__n--4" src="img/hero/cloud4.webp" alt=""></div>
         <img class="sky__iguana" data-sky-iguana src="img/hero/iguana-roca.webp" alt="Una iguana marina sobre una roca volcánica" style="left:17.225%;top:9.777%;width:64.055%" fetchpriority="high">
         <svg class="sky__sparks" viewBox="0 0 80 80" aria-hidden="true" style="left:66%;top:6%;width:6%"><path d="M12 40c8-10 14-20 16-32M32 52c12-6 24-14 34-28M42 68c10-1 20-3 30-10"/></svg>
         <img class="sky__ondas" data-ondas src="img/hero/ondas.webp" alt="" style="left:8.014%;top:47.928%;width:85.825%">
