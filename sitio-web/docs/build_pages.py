@@ -10,7 +10,7 @@ from urllib.parse import unquote, quote
 from urllib.parse import quote
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v2') + os.sep
-WA_NUM = '593959420676'
+WA_NUM = '593992499566'
 
 
 def wa(msg):
@@ -483,7 +483,7 @@ calc = '''  <section class="wrap" id="calculadora" aria-labelledby="calc-t">
         <div class="calc2__cal" id="r-cal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <p class="calc2__days">Son unos <b id="r-dias">3</b> días de trabajo</p>
         <p class="calc2__plan">Plan recomendado <b id="r-plan">Estándar</b></p>
-        <a class="btn btn--lime btn--lg" id="r-wa" href="https://wa.me/593959420676" target="_blank" rel="noopener" data-diag>Hacer mi diagnóstico</a>
+        <a class="btn btn--lime btn--lg" id="r-wa" href="https://wa.me/593992499566" target="_blank" rel="noopener" data-diag>Hacer mi diagnóstico</a>
         <a class="link calc__more" href="servicios.html#planes">Ver precios y planes</a>
         <p class="calc__formula">Estimación: tareas × tiempo × 22 días × 70 % que se puede automatizar.</p>
       </div>
@@ -834,10 +834,10 @@ def legal(name, title, sub, blocks):
 
 
 legal('privacidad.html', 'Política de privacidad', 'Qué datos pedimos, para qué los usamos y cómo controlarlos.', [
-    ('quien', 'Quiénes somos', '<p>Iguana es una agencia de inteligencia artificial en Ecuador. Puedes escribirnos por WhatsApp al +593 95 942 0676 para cualquier asunto sobre tus datos.</p>'),
-    ('datos', 'Qué datos tratamos', '<p>El diagnóstico te pregunta por tu tipo de negocio, lo que quieres resolver, el tiempo que te toma, cuándo quieres empezar, tu presupuesto y tu nombre. Esas respuestas se quedan en tu navegador hasta que tú decides enviarlas por WhatsApp.</p>'),
+    ('quien', 'Quiénes somos', '<p>Iguana es una agencia de inteligencia artificial en Ecuador. Puedes escribirnos por WhatsApp al +593 99 249 9566 para cualquier asunto sobre tus datos.</p>'),
+    ('datos', 'Qué datos tratamos', '<p>El diagnóstico te pregunta por tu tipo de negocio, lo que quieres resolver, el tiempo que te toma, cuándo quieres empezar, tu presupuesto, tu nombre y tu número de WhatsApp. Al completarlo, esas respuestas llegan al correo de Iguana para que podamos responderte. También puedes enviarlas por WhatsApp.</p>'),
     ('uso', 'Para qué los usamos', '<p>Para responderte, preparar tu diagnóstico y enviarte una propuesta. No vendemos tus datos.</p>'),
-    ('terceros', 'Servicios de terceros', '<p>La conversación ocurre en WhatsApp, de Meta, con sus propias condiciones. La página carga tipografías de Google Fonts, que recibe tu dirección IP al entregarlas.</p>'),
+    ('terceros', 'Servicios de terceros', '<p>La conversación ocurre en WhatsApp, de Meta, con sus propias condiciones. Las respuestas del diagnóstico llegan a nuestro correo por medio de FormSubmit. La página carga tipografías de Google Fonts, que recibe tu dirección IP al entregarlas.</p>'),
     ('cookies', 'Cookies', '<p>Esta página no usa cookies de publicidad ni herramientas de análisis.</p>'),
     ('derechos', 'Tus derechos', '<p>Según la Ley Orgánica de Protección de Datos Personales del Ecuador puedes pedir acceso, corrección, eliminación u oposición al uso de tus datos, y retirar tu consentimiento. Escríbenos por WhatsApp y lo atendemos.</p>'),
 ])
