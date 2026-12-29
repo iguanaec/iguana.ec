@@ -138,7 +138,8 @@
   var dlg = $('diag');
   if (dlg && typeof dlg.showModal === 'function') {
     var view = $('diag-view'), stepEl = $('diag-step'), bar = dlg.querySelector('.diag__bar span');
-    var WA = 'https://wa.me/593959420676';
+    var WA = 'https://wa.me/593992499566';
+    var CORREO = 'https://formsubmit.co/ajax/iguanacorpec@gmail.com';
     // Cada opción: [texto, frase para el mensaje, motivo de salida si no califica]
     var Q = [
       { t: '¿Qué tipo de negocio tienes?', o: [['Consultorio o clínica'], ['Salón o barbería'], ['Tienda'], ['Restaurante o cafetería'], ['Taller o servicios'], ['Varias sedes'], ['Otro negocio'], ['Aún no tengo negocio', '', 'nobiz']] },
@@ -178,9 +179,11 @@
       render('<h2 class="diag__q" id="diag-t" tabindex="-1">Casi listo. ¿Cómo te llamas?</h2>' +
         '<form class="diag__form" novalidate><label class="sr-only" for="diag-name">Tu nombre y el de tu negocio</label>' +
         '<input id="diag-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Tu nombre y el de tu negocio">' +
-        '<p class="diag__err" id="diag-err" role="alert" hidden>Escribe tu nombre para continuar.</p>' +
+        '<label class="sr-only" for="diag-tel">Tu número de WhatsApp</label>' +
+        '<input id="diag-tel" name="tel" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="Tu número de WhatsApp">' +
+        '<p class="diag__err" id="diag-err" role="alert" hidden>Escribe tu nombre y un número de WhatsApp válido.</p>' +
         '<button class="btn btn--solid btn--lg" type="submit">Continuar</button></form>' +
-        '<p class="diag__note">En el siguiente paso abres WhatsApp con tus respuestas ya escritas.</p><button type="button" class="diag__back">Atrás</button>', 'Último paso', (5 / 6) * 100);
+        '<p class="diag__note">Recibimos tus respuestas por correo y en el siguiente paso puedes enviarlas por WhatsApp.</p><button type="button" class="diag__back">Atrás</button>', 'Último paso', (5 / 6) * 100);
     };
     var message = function (who) {
       var pick = function (i) { return Q[i].o[ans[i]]; };
@@ -188,6 +191,14 @@
         ' al día en tareas repetitivas. Quiero empezar ' + pick(3)[1] + ' y puedo invertir ' + pick(4)[1] + '. Quiero mi diagnóstico gratis.';
       if (topic) m += ' Me interesa: ' + topic + '.';
       return m + (window.IG_CALC ? ' ' + window.IG_CALC : '');
+    };
+    // Copia del diagnóstico al correo de Iguana; si falla, WhatsApp sigue funcionando
+    var enviarCorreo = function (who, tel) {
+      var datos = { _subject: 'Nuevo diagnóstico: ' + who, _template: 'table', _captcha: 'false', Nombre: who, WhatsApp: tel };
+      ['Negocio', 'Quiere resolver', 'Tiempo que pierde', 'Cuándo empezar', 'Presupuesto'].forEach(function (k, i) { datos[k] = Q[i].o[ans[i]][0]; });
+      if (topic) datos['Le interesa'] = topic;
+      if (window.IG_CALC) datos['Calculadora'] = window.IG_CALC;
+      fetch(CORREO, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(datos) }).catch(function () {});
     };
     var done = function (url) {
       render('<h2 class="diag__q" id="diag-t" tabindex="-1">Listo, abre tu chat</h2><p>Tus respuestas ya están escritas. Toca el botón para enviarlas.</p>' +
@@ -244,7 +255,11 @@
     view.addEventListener('submit', function (e) {
       e.preventDefault();
       var input = $('diag-name'), who = input.value.trim();
-      if (who.length < 2) { $('diag-err').hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      var phone = $('diag-tel'), tel = phone.value.trim();
+      var mal = who.length < 2 ? input : (tel.replace(/\D/g, '').length < 9 ? phone : null);
+      input.removeAttribute('aria-invalid'); phone.removeAttribute('aria-invalid');
+      if (mal) { $('diag-err').hidden = false; mal.setAttribute('aria-invalid', 'true'); mal.focus(); return; }
+      enviarCorreo(who, tel);
       var url = WA + '?text=' + encodeURIComponent(message(who));
       done(url);
     });
